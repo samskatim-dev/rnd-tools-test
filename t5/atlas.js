@@ -161,10 +161,10 @@ function drawTile(g, tile, X, Y, S) {
     g.fillStyle = 'rgba(120,70,40,0.12)';
     for (let i = 0; i < 6; i++) g.fillRect(X + R() * S, Y + R() * S, 16 + R() * 40, 10 + R() * 30);
   } else if (tile === T.ROOF) {
-    blobs(g, X, Y, S, R, 20, 0.1, 0.09);
-    g.fillStyle = 'rgba(50,46,40,0.2)';
-    for (let i = 0; i < 5; i++) g.fillRect(X + R() * S, Y + R() * S, 60 + R() * 140, 26 + R() * 60);
-    speck(g, X, Y, S, R, 500, 0.1);
+    blobs(g, X, Y, S, R, 10, 0.045, 0.045);
+    g.fillStyle = 'rgba(80,74,64,0.08)';
+    for (let i = 0; i < 4; i++) g.fillRect(X, Y + S * (0.12 + i * 0.22), S, 10 + R() * 14);
+    speck(g, X, Y, S, R, 700, 0.07);
   } else if (tile === T.ASPHALT) {
     speck(g, X, Y, S, R, 900, 0.12);
     g.fillStyle = 'rgba(255,255,255,0.035)';
@@ -243,8 +243,8 @@ function drawTile(g, tile, X, Y, S) {
     }
   }
 
-  if (tile <= 3 || tile === T.ROOF) {
-    bottomStain(g, X, Y, S, tile === T.ROOF ? 0.12 : 0.3);
+  if (tile <= 3) {
+    bottomStain(g, X, Y, S, 0.3);
     const gr = g.createLinearGradient(0, Y, 0, Y + S * 0.14);
     gr.addColorStop(0, 'rgba(255,250,236,0.12)'); gr.addColorStop(1, 'rgba(255,250,236,0)');
     g.fillStyle = gr; g.fillRect(X, Y, S, S * 0.14);
