@@ -1,13 +1,13 @@
 {
-  "ranAt": "2027-01-01T19:07:28Z",
+  "ranAt": "2027-01-01T19:16:03Z",
   "python": "3.11.18",
   "tests": {
     "rembg": {
       "ok": true,
       "version": "2.0.91",
       "model": "u2netp",
-      "modelLoadMs": 239,
-      "inferMs": 197,
+      "modelLoadMs": 344,
+      "inferMs": 254,
       "inSize": [
         640,
         360
@@ -20,7 +20,7 @@
       "torchvision": "0.29.2+cpu",
       "cudaAvailable": false,
       "threads": 2,
-      "weightsDownloadMs": 608,
+      "weightsDownloadMs": 445,
       "weightsBytes": 67040989,
       "ok": true,
       "inSize": [
@@ -31,8 +31,8 @@
         384,
         384
       ],
-      "ms": 1181,
-      "estSecPerMP": 128.2,
+      "ms": 1409,
+      "estSecPerMP": 152.9,
       "outBytes": 72484
     }
   },
