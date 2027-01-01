@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import Terrain, { TerrainNS } from 'three.terrain.js';
+import Terrain from 'three.terrain.js';
 import FastNoiseLite from 'fastnoise-lite';
 import deps from '../deps.generated.json';
 import { WFC2D } from '../vendor/three-wfc/lib/WFC2D.ts';
@@ -127,15 +127,36 @@ function heightFn(zs, options) {
       const wy = halfY - (j / options.ySegments) * options.ySize;
       const n = noise.GetNoise(wx, wy);
       const d = Math.hypot(wx, wy);
-      const flat = Math.max(0, Math.min(1, (d - 88) / 34)); // 0 inside the village, 1 outside
+      const flat = Math.max(0, Math.min(1, (d - 88) / 34));
       zs[j * xl + i] = n * 46 * flat;
     }
   }
 }
 
 function heightAt(x, z) {
-  if (!S.terrainMesh) return 0;
-  return TerrainNS.getTerrainHeight(S.terrainMesh.geometry, S.terrainOpts, x, -z);
+  const mesh = S.terrainMesh;
+  const o = S.terrainOpts;
+  if (!mesh || !o) return 0;
+  const pos = mesh.geometry.attributes.position;
+  const cols = o.xSegments + 1;
+  const halfX = o.xSize / 2;
+  const halfY = o.ySize / 2;
+  const lx = Math.max(-halfX, Math.min(halfX, x));
+  const ly = Math.max(-halfY, Math.min(halfY, -z));
+  const fx = ((lx + halfX) / o.xSize) * o.xSegments;
+  const fy = ((halfY - ly) / o.ySize) * o.ySegments;
+  const x0 = Math.min(o.xSegments, Math.floor(fx));
+  const y0 = Math.min(o.ySegments, Math.floor(fy));
+  const x1 = Math.min(o.xSegments, x0 + 1);
+  const y1 = Math.min(o.ySegments, y0 + 1);
+  const tx = fx - x0;
+  const ty = fy - y0;
+  const h = (ix, iy) => pos.getZ(iy * cols + ix);
+  const h00 = h(x0, y0);
+  const h10 = h(x1, y0);
+  const h01 = h(x0, y1);
+  const h11 = h(x1, y1);
+  return h00 * (1 - tx) * (1 - ty) + h10 * tx * (1 - ty) + h01 * (1 - tx) * ty + h11 * tx * ty;
 }
 
 function makeInstanced(geo, mat, items, setter) {
