@@ -13,6 +13,7 @@ const server = spawn('npx', ['vite', 'preview', '--port', '4173', '--strictPort'
   cwd: ROOT,
   stdio: 'pipe',
   shell: false,
+  detached: true,
 });
 
 async function waitServer() {
@@ -170,9 +171,14 @@ try {
   process.exitCode = 1;
 } finally {
   try {
-    if (browser) await browser.close();
+    if (browser) await withTimeout(browser.close(), 15000, 'browser close');
   } catch {}
   try {
-    server.kill('SIGTERM');
+    if (server.pid) process.kill(-server.pid, 'SIGKILL');
   } catch {}
+  try {
+    server.kill('SIGKILL');
+  } catch {}
+  // a leaked preview/npx child keeps the event loop alive; leave explicitly
+  process.exit(process.exitCode || 0);
 }
