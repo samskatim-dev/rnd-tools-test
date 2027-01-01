@@ -120,7 +120,7 @@ function uvSub(tile, a0, b0, a1, b1) {
   const vb = r.vBot + (r.vTop - r.vBot) * b0, vt = r.vBot + (r.vTop - r.vBot) * b1;
   return [[u0, vb], [u1, vb], [u1, vt], [u0, vt]];
 }
-function roofUV() { return uvSub(T.ROOF, 0.3, 0.25, 0.7, 0.6); }
+function roofUV() { return uvSub(T.ROOF, 0.34, 0.04, 0.64, 0.4); }
 
 class MB {
   constructor() { this.p = []; this.n = []; this.u = []; this.c = []; this.i = []; }
@@ -388,7 +388,7 @@ function buildArea(data, scene, ctxOverride) {
                 ], [nx * 0.7, 0.7, nz * 0.7], uvS(T.AWNING), [1, 1, 1]);
                 stats.awnings++;
               }
-            } else if (k === 0 && r < 0.5) {
+            } else if (k === 0 && r < 0.34) {
               addDecal(near, mx, mz, dx, dz, nx, nz, y0 + 0.03, Math.min(1.05, bayW * 0.5), Math.min(2.15, fh - 0.35), T.DOOR, [1, 1, 1]);
               stats.doors++;
             } else if (k >= 1 && rnd() < 0.15 && bayW > 2.3 && floorsN <= 5) {
@@ -586,7 +586,7 @@ function buildArea(data, scene, ctxOverride) {
   }
 
   let spawn = null;
-  for (const pass of [['pedestrian'], ['residential', 'tertiary'], null]) {
+  for (const pass of [['tertiary', 'residential'], ['secondary', 'unclassified', 'service'], ['pedestrian'], null]) {
     let best = null, bd = Infinity;
     for (const r of data.roads) {
       if (pass && !pass.includes(r.cls)) continue;
@@ -605,6 +605,17 @@ function buildArea(data, scene, ctxOverride) {
   }
   if (!spawn) spawn = { x: 0, z: 0, yaw: 0 };
   for (let k = 0; k < 12 && collide(spawn.x, spawn.z, 0.5); k++) spawn.x += 2.5;
+  {
+    let bestYaw = spawn.yaw, bestClear = -1;
+    for (let a = 0; a < 8; a++) {
+      const yy = spawn.yaw + (a * Math.PI) / 4;
+      const fx = -Math.sin(yy), fz = -Math.cos(yy);
+      let clear = 0;
+      for (let dd = 1; dd <= 16; dd += 1) { if (collide(spawn.x + fx * dd, spawn.z + fz * dd, 0.4)) break; clear = dd; }
+      if (clear > bestClear) { bestClear = clear; bestYaw = yy; }
+    }
+    spawn.yaw = bestYaw;
+  }
 
   const buildMs = performance.now() - t0;
   return {
@@ -921,7 +932,7 @@ async function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.02;
   document.getElementById('stage').appendChild(renderer.domElement);
   S.renderer = renderer;
 
@@ -945,8 +956,8 @@ async function init() {
   controls.maxPolarAngle = Math.PI * 0.48;
   S.controls = controls;
 
-  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7c62, 1.05));
-  const sun = new THREE.DirectionalLight(0xfff0d6, 2.3);
+  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7c62, 0.92));
+  const sun = new THREE.DirectionalLight(0xfff0d6, 2.15);
   sun.position.set(-220, 380, 200);
   scene.add(sun);
   const fill = new THREE.DirectionalLight(0xbcd0e8, 0.55);
