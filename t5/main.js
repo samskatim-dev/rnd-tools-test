@@ -114,6 +114,13 @@ function uvS(tile) {
   if (!UVS.has(k)) UVS.set(k, uvs(tile));
   return UVS.get(k);
 }
+function uvSub(tile, a0, b0, a1, b1) {
+  const r = tileRect(tile);
+  const u0 = r.u0 + (r.u1 - r.u0) * a0, u1 = r.u0 + (r.u1 - r.u0) * a1;
+  const vb = r.vBot + (r.vTop - r.vBot) * b0, vt = r.vBot + (r.vTop - r.vBot) * b1;
+  return [[u0, vb], [u1, vb], [u1, vt], [u0, vt]];
+}
+function roofUV() { return uvSub(T.ROOF, 0.3, 0.25, 0.7, 0.6); }
 
 class MB {
   constructor() { this.p = []; this.n = []; this.u = []; this.c = []; this.i = []; }
@@ -297,7 +304,7 @@ function buildArea(data, scene, ctxOverride) {
       const tint = 0.86 + rnd() * 0.17;
       const wallCol = [tint * (0.97 + rnd() * 0.05), tint, tint * (0.93 + rnd() * 0.07)];
       const plinthCol = [wallCol[0] * 0.78, wallCol[1] * 0.76, wallCol[2] * 0.72];
-      const roofCol = [wallCol[0] * 0.8, wallCol[1] * 0.8, wallCol[2] * 0.8];
+      const roofCol = [wallCol[0] * 0.97, wallCol[1] * 0.96, wallCol[2] * 0.91];
       const baseY = hAt(cx, cz) - 0.7;
       const tY = baseY + h;
       const commercial = roadNear(cx, cz, 15) !== null && area > 40 && hData <= 30;
@@ -345,7 +352,12 @@ function buildArea(data, scene, ctxOverride) {
         if (L < 0.35) continue;
         dx /= L; dz /= L;
         const nx = dz, nz = -dx;
-        far.quad([[A[0], baseY, A[1]], [B[0], baseY, B[1]], [B[0], tY, B[1]], [A[0], tY, A[1]]], [nx, 0, nz], uvs(wallTile, rnd() < 0.5, rnd() < 0.5), wallCol);
+        const nF = Math.max(1, Math.round(L / 6.5));
+        for (let q = 0; q < nF; q++) {
+          const fa = (q * L) / nF, fb = ((q + 1) * L) / nF;
+          const ax0 = A[0] + dx * fa, az0 = A[1] + dz * fa, bx0 = A[0] + dx * fb, bz0 = A[1] + dz * fb;
+          far.quad([[ax0, baseY, az0], [bx0, baseY, bz0], [bx0, tY, bz0], [ax0, tY, az0]], [nx, 0, nz], uvs(wallTile, rnd() < 0.5, rnd() < 0.5), wallCol);
+        }
         near.quad([[A[0] + nx * 0.04, baseY, A[1] + nz * 0.04], [B[0] + nx * 0.04, baseY, B[1] + nz * 0.04],
           [B[0] + nx * 0.04, baseY + 0.6, B[1] + nz * 0.04], [A[0] + nx * 0.04, baseY + 0.6, A[1] + nz * 0.04]], [nx, 0, nz], uvs(T.STONE, rnd() < 0.5), plinthCol);
         const nB = Math.max(1, Math.round(L / 3.3));
@@ -392,6 +404,7 @@ function buildArea(data, scene, ctxOverride) {
         }
         if (!hip) {
           near.quad([[A[0], tY, A[1]], [B[0], tY, B[1]], [B[0], tY + 0.55, B[1]], [A[0], tY + 0.55, A[1]]], [nx, 0, nz], uvS(wallTile), wallCol);
+          far.quad([[A[0], tY, A[1]], [B[0], tY, B[1]], [B[0], tY + 0.55, B[1]], [A[0], tY + 0.55, A[1]]], [nx, 0, nz], uvS(wallTile), wallCol);
           near.quad([[A[0], tY + 0.55, A[1]], [B[0], tY + 0.55, B[1]], [B[0] - nx * 0.3, tY + 0.55, B[1] - nz * 0.3], [A[0] - nx * 0.3, tY + 0.55, A[1] - nz * 0.3]], [0, 1, 0], uvS(T.ROOF), roofCol);
         }
       }
@@ -406,8 +419,8 @@ function buildArea(data, scene, ctxOverride) {
       } else {
         for (const tr of roofTris) {
           const P = tr.map((i) => [pts[i][0], tY, pts[i][1]]);
-          near.tri(P, [0, 1, 0], uvS(T.ROOF), roofCol);
-          far.tri(P, [0, 1, 0], uvS(T.ROOF), roofCol);
+          near.tri(P, [0, 1, 0], roofUV(), roofCol);
+          far.tri(P, [0, 1, 0], roofUV(), roofCol);
         }
         stats.roofs++;
       }
@@ -908,7 +921,7 @@ async function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.05;
   document.getElementById('stage').appendChild(renderer.domElement);
   S.renderer = renderer;
 
@@ -920,8 +933,8 @@ async function init() {
   });
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xd8d4c6);
-  scene.fog = new THREE.Fog(0xd6d2c4, 240, 980);
+  scene.background = new THREE.Color(0xcfcec6);
+  scene.fog = new THREE.Fog(0xcfcec6, 460, 1650);
   S.scene = scene;
   buildSky(scene);
 
@@ -932,8 +945,8 @@ async function init() {
   controls.maxPolarAngle = Math.PI * 0.48;
   S.controls = controls;
 
-  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7c62, 1.25));
-  const sun = new THREE.DirectionalLight(0xfff0d6, 2.5);
+  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7c62, 1.05));
+  const sun = new THREE.DirectionalLight(0xfff0d6, 2.3);
   sun.position.set(-220, 380, 200);
   scene.add(sun);
   const fill = new THREE.DirectionalLight(0xbcd0e8, 0.55);

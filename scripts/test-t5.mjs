@@ -29,7 +29,7 @@ function saveReport() { try { fs.writeFileSync(path.join(SHOTS, 'report-t5.json'
 let browser;
 function collect(page, bag) {
   page.on('console', (m) => { if (m.type() === 'error') bag.consoleErrors.push(String(m.text()).slice(0, 400)); });
-  page.on('pageerror', (e) => bag.pageErrors.push(String(e && e.message ? e.message : e).slice(0, 400));
+  page.on('pageerror', (e) => { bag.pageErrors.push(String(e && e.message ? e.message : e).slice(0, 400)); });
 }
 async function shot(page, name) {
   await withTimeout(page.screenshot({ path: path.join(SHOTS, name) }), 40000, 'shot ' + name);
