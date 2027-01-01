@@ -1,17 +1,17 @@
 {
-  "ranAt": "2027-01-01T18:52:54.150Z",
+  "ranAt": "2027-01-01T18:57:42.119Z",
   "apps": {
     "t4": {
       "error": null,
       "running": {
         "version": "0.21.0",
-        "initMs": 42.6,
+        "initMs": 61.7,
         "running": true,
         "boxes": 120,
         "bodies": 122,
-        "stepMs": 12.379,
-        "fps": 17.9,
-        "frames": 8,
+        "stepMs": 9.883,
+        "fps": 17.2,
+        "frames": 9,
         "drawCalls": 4,
         "tris": 1754,
         "heapMB": 18.4,
@@ -19,11 +19,11 @@
       },
       "stopped": {
         "version": "0.21.0",
-        "initMs": 42.6,
+        "initMs": 61.7,
         "running": false,
         "boxes": 120,
         "bodies": 122,
-        "stepMs": 4.006,
+        "stepMs": 4.357,
         "fps": 0,
         "frames": 1,
         "drawCalls": 4,
@@ -31,30 +31,30 @@
         "heapMB": 18.4,
         "bench": {
           "version": "0.21.0",
-          "initMs": 42.6,
+          "initMs": 61.7,
           "stepBench": [
             {
               "boxes": 50,
-              "msPerStep": 0.434
+              "msPerStep": 0.38
             },
             {
               "boxes": 120,
-              "msPerStep": 1.028
+              "msPerStep": 0.984
             },
             {
               "boxes": 300,
-              "msPerStep": 2.098
+              "msPerStep": 1.784
             }
           ],
           "heightfield": {
             "n": 32,
             "heights": 1089,
-            "buildMs": 0.3,
-            "msPerStepWith120Boxes": 0.307
+            "buildMs": 0.2,
+            "msPerStepWith120Boxes": 0.297
           },
           "charCtl": {
             "moves": 600,
-            "msPerMove": 0.0275,
+            "msPerMove": 0.0245,
             "grounded": true
           },
           "heapMB": 18.4,
@@ -63,30 +63,30 @@
       },
       "bench": {
         "version": "0.21.0",
-        "initMs": 42.6,
+        "initMs": 61.7,
         "stepBench": [
           {
             "boxes": 50,
-            "msPerStep": 0.434
+            "msPerStep": 0.38
           },
           {
             "boxes": 120,
-            "msPerStep": 1.028
+            "msPerStep": 0.984
           },
           {
             "boxes": 300,
-            "msPerStep": 2.098
+            "msPerStep": 1.784
           }
         ],
         "heightfield": {
           "n": 32,
           "heights": 1089,
-          "buildMs": 0.3,
-          "msPerStepWith120Boxes": 0.307
+          "buildMs": 0.2,
+          "msPerStepWith120Boxes": 0.297
         },
         "charCtl": {
           "moves": 600,
-          "msPerMove": 0.0275,
+          "msPerMove": 0.0245,
           "grounded": true
         },
         "heapMB": 18.4,
@@ -100,39 +100,89 @@
       "running": {
         "area": "damascus",
         "running": true,
-        "loadMs": 8.2,
+        "mode": "orbit",
+        "view": "first",
+        "loadMs": 8.1,
         "parseMs": 0.6,
-        "buildMs": 42.5,
-        "terrainBuildMs": 13.7,
+        "buildMs": 239.6,
+        "terrainBuildMs": 14.9,
         "bytes": 121129,
         "buildings": 406,
         "roads": 101,
         "chunks": 18,
         "chunkTris": [
-          1662,
-          3296,
-          3386,
-          386,
-          1638,
-          110,
-          2664,
-          232,
-          58,
-          360,
-          76,
-          12,
-          66,
-          44,
-          68,
-          56,
-          10,
-          2
+          23745,
+          33078,
+          39508,
+          8239,
+          22068,
+          2796,
+          36238,
+          1751,
+          248,
+          3917,
+          836,
+          496,
+          1026,
+          1034,
+          252,
+          1526,
+          50,
+          28
         ],
+        "chunkTrisFar": [
+          1813,
+          2986,
+          3024,
+          741,
+          1600,
+          150,
+          2516,
+          179,
+          104,
+          277,
+          182,
+          94,
+          502,
+          342,
+          252,
+          300,
+          50,
+          28
+        ],
+        "lod": {
+          "near": 2,
+          "far": 16
+        },
         "drawCalls": 28,
-        "tris": 22318,
-        "fps": 12,
-        "heapMB": 11.3,
+        "tris": 72492,
+        "fps": 4.4,
+        "frameMs": 81.69,
+        "heapMB": 98.2,
         "bench": null,
+        "details": {
+          "buildings": 406,
+          "windows": 15610,
+          "doors": 4162,
+          "shops": 1377,
+          "balconies": 2079,
+          "awnings": 753,
+          "roofs": 399,
+          "hips": 7,
+          "stairs": 49,
+          "failed": 0,
+          "roads": 101
+        },
+        "props": {
+          "lamps": 502,
+          "signs": 115,
+          "trees": 84,
+          "tanks": 182,
+          "dishes": 126,
+          "antennas": 106,
+          "stalls": 69
+        },
+        "player": null,
         "dem": {
           "min": 686,
           "max": 702,
@@ -142,78 +192,169 @@
       "stopped": {
         "area": "damascus",
         "running": false,
-        "loadMs": 8.2,
+        "mode": "orbit",
+        "view": "first",
+        "loadMs": 8.1,
         "parseMs": 0.6,
-        "buildMs": 42.5,
-        "terrainBuildMs": 13.7,
+        "buildMs": 239.6,
+        "terrainBuildMs": 14.9,
         "bytes": 121129,
         "buildings": 406,
         "roads": 101,
         "chunks": 18,
         "chunkTris": [
-          1662,
-          3296,
-          3386,
-          386,
-          1638,
-          110,
-          2664,
-          232,
-          58,
-          360,
-          76,
-          12,
-          66,
-          44,
-          68,
-          56,
-          10,
-          2
+          23745,
+          33078,
+          39508,
+          8239,
+          22068,
+          2796,
+          36238,
+          1751,
+          248,
+          3917,
+          836,
+          496,
+          1026,
+          1034,
+          252,
+          1526,
+          50,
+          28
         ],
+        "chunkTrisFar": [
+          1813,
+          2986,
+          3024,
+          741,
+          1600,
+          150,
+          2516,
+          179,
+          104,
+          277,
+          182,
+          94,
+          502,
+          342,
+          252,
+          300,
+          50,
+          28
+        ],
+        "lod": {
+          "near": 2,
+          "far": 16
+        },
         "drawCalls": 28,
-        "tris": 22318,
-        "fps": 0,
-        "heapMB": 11.3,
+        "tris": 72492,
+        "fps": 3.6,
+        "frameMs": 88.92,
+        "heapMB": 98.2,
         "bench": {
           "streaming": [
             {
               "radiusM": 160,
               "chunks": 2,
-              "tris": 5048,
-              "estDrawCalls": 4
+              "tris": 63253,
+              "estDrawCalls": 2
             },
             {
               "radiusM": 320,
               "chunks": 7,
-              "tris": 13100,
-              "estDrawCalls": 14
+              "tris": 163128,
+              "estDrawCalls": 7
             },
             {
               "radiusM": 640,
               "chunks": 17,
-              "tris": 14070,
-              "estDrawCalls": 34
+              "tris": 175310,
+              "estDrawCalls": 17
             },
             {
               "radiusM": 99999,
               "chunks": 18,
-              "tris": 14126,
-              "estDrawCalls": 36
+              "tris": 176836,
+              "estDrawCalls": 18
             }
           ],
           "otherArea": {
             "area": "aleppo",
-            "loadMs": 24.2,
-            "parseMs": 1.5,
+            "loadMs": 19.8,
+            "parseMs": 1.9,
             "bytes": 206373,
-            "buildMs": 84.2,
+            "buildMs": 393.8,
             "buildings": 1201,
             "roads": 68,
             "chunks": 18,
-            "tris": 23458,
-            "failedBuildings": 0
+            "trisNear": 234435,
+            "trisFar": 21963,
+            "failedBuildings": 0,
+            "details": {
+              "buildings": 1201,
+              "windows": 18199,
+              "doors": 6033,
+              "shops": 2500,
+              "balconies": 2533,
+              "awnings": 1319,
+              "roofs": 1037,
+              "hips": 164,
+              "stairs": 49,
+              "failed": 0,
+              "roads": 68
+            }
+          },
+          "totals": {
+            "chunks": 18,
+            "trisNear": 176836,
+            "trisFar": 15140,
+            "details": {
+              "buildings": 406,
+              "windows": 15610,
+              "doors": 4162,
+              "shops": 1377,
+              "balconies": 2079,
+              "awnings": 753,
+              "roofs": 399,
+              "hips": 7,
+              "stairs": 49,
+              "failed": 0,
+              "roads": 101
+            },
+            "props": {
+              "lamps": 502,
+              "signs": 115,
+              "trees": 84,
+              "tanks": 182,
+              "dishes": 126,
+              "antennas": 106,
+              "stalls": 69
+            }
           }
         },
+        "details": {
+          "buildings": 406,
+          "windows": 15610,
+          "doors": 4162,
+          "shops": 1377,
+          "balconies": 2079,
+          "awnings": 753,
+          "roofs": 399,
+          "hips": 7,
+          "stairs": 49,
+          "failed": 0,
+          "roads": 101
+        },
+        "props": {
+          "lamps": 502,
+          "signs": 115,
+          "trees": 84,
+          "tanks": 182,
+          "dishes": 126,
+          "antennas": 106,
+          "stalls": 69
+        },
+        "player": null,
         "dem": {
           "min": 686,
           "max": 702,
@@ -225,39 +366,80 @@
           {
             "radiusM": 160,
             "chunks": 2,
-            "tris": 5048,
-            "estDrawCalls": 4
+            "tris": 63253,
+            "estDrawCalls": 2
           },
           {
             "radiusM": 320,
             "chunks": 7,
-            "tris": 13100,
-            "estDrawCalls": 14
+            "tris": 163128,
+            "estDrawCalls": 7
           },
           {
             "radiusM": 640,
             "chunks": 17,
-            "tris": 14070,
-            "estDrawCalls": 34
+            "tris": 175310,
+            "estDrawCalls": 17
           },
           {
             "radiusM": 99999,
             "chunks": 18,
-            "tris": 14126,
-            "estDrawCalls": 36
+            "tris": 176836,
+            "estDrawCalls": 18
           }
         ],
         "otherArea": {
           "area": "aleppo",
-          "loadMs": 24.2,
-          "parseMs": 1.5,
+          "loadMs": 19.8,
+          "parseMs": 1.9,
           "bytes": 206373,
-          "buildMs": 84.2,
+          "buildMs": 393.8,
           "buildings": 1201,
           "roads": 68,
           "chunks": 18,
-          "tris": 23458,
-          "failedBuildings": 0
+          "trisNear": 234435,
+          "trisFar": 21963,
+          "failedBuildings": 0,
+          "details": {
+            "buildings": 1201,
+            "windows": 18199,
+            "doors": 6033,
+            "shops": 2500,
+            "balconies": 2533,
+            "awnings": 1319,
+            "roofs": 1037,
+            "hips": 164,
+            "stairs": 49,
+            "failed": 0,
+            "roads": 68
+          }
+        },
+        "totals": {
+          "chunks": 18,
+          "trisNear": 176836,
+          "trisFar": 15140,
+          "details": {
+            "buildings": 406,
+            "windows": 15610,
+            "doors": 4162,
+            "shops": 1377,
+            "balconies": 2079,
+            "awnings": 753,
+            "roofs": 399,
+            "hips": 7,
+            "stairs": 49,
+            "failed": 0,
+            "roads": 101
+          },
+          "props": {
+            "lamps": 502,
+            "signs": 115,
+            "trees": 84,
+            "tanks": 182,
+            "dishes": 126,
+            "antennas": 106,
+            "stalls": 69
+          }
         }
       },
       "consoleErrors": [],
@@ -268,39 +450,89 @@
       "running": {
         "area": "aleppo",
         "running": true,
-        "loadMs": 5.5,
-        "parseMs": 1.5,
-        "buildMs": 61,
-        "terrainBuildMs": 13.5,
+        "mode": "orbit",
+        "view": "first",
+        "loadMs": 5.8,
+        "parseMs": 1.7,
+        "buildMs": 312.3,
+        "terrainBuildMs": 14.3,
         "bytes": 206373,
         "buildings": 1201,
         "roads": 68,
         "chunks": 18,
         "chunkTris": [
-          1682,
-          2172,
-          6242,
-          1570,
-          2760,
-          1524,
-          112,
-          88,
-          208,
-          28,
-          100,
-          1880,
-          1294,
-          56,
-          216,
-          3492,
-          20,
-          14
+          20019,
+          27713,
+          42650,
+          14392,
+          30825,
+          24566,
+          1066,
+          1008,
+          3140,
+          498,
+          2049,
+          19174,
+          19724,
+          816,
+          1443,
+          24832,
+          244,
+          276
         ],
-        "drawCalls": 31,
-        "tris": 31630,
-        "fps": 9.6,
-        "heapMB": 14.5,
+        "chunkTrisFar": [
+          1625,
+          2335,
+          5398,
+          1308,
+          2591,
+          1364,
+          120,
+          74,
+          164,
+          60,
+          203,
+          1820,
+          1534,
+          46,
+          257,
+          2998,
+          16,
+          50
+        ],
+        "lod": {
+          "near": 2,
+          "far": 16
+        },
+        "drawCalls": 27,
+        "tris": 128713,
+        "fps": 5.1,
+        "frameMs": 75.43,
+        "heapMB": 117.3,
         "bench": null,
+        "details": {
+          "buildings": 1201,
+          "windows": 18199,
+          "doors": 6033,
+          "shops": 2500,
+          "balconies": 2533,
+          "awnings": 1319,
+          "roofs": 1037,
+          "hips": 164,
+          "stairs": 49,
+          "failed": 0,
+          "roads": 68
+        },
+        "props": {
+          "lamps": 619,
+          "signs": 120,
+          "trees": 101,
+          "tanks": 357,
+          "dishes": 226,
+          "antennas": 168,
+          "stalls": 16
+        },
+        "player": null,
         "dem": {
           "min": 381.3,
           "max": 401.5,
@@ -310,78 +542,169 @@
       "stopped": {
         "area": "aleppo",
         "running": false,
-        "loadMs": 5.5,
-        "parseMs": 1.5,
-        "buildMs": 61,
-        "terrainBuildMs": 13.5,
+        "mode": "orbit",
+        "view": "first",
+        "loadMs": 5.8,
+        "parseMs": 1.7,
+        "buildMs": 312.3,
+        "terrainBuildMs": 14.3,
         "bytes": 206373,
         "buildings": 1201,
         "roads": 68,
         "chunks": 18,
         "chunkTris": [
-          1682,
-          2172,
-          6242,
-          1570,
-          2760,
-          1524,
-          112,
-          88,
-          208,
-          28,
-          100,
-          1880,
-          1294,
-          56,
-          216,
-          3492,
-          20,
-          14
+          20019,
+          27713,
+          42650,
+          14392,
+          30825,
+          24566,
+          1066,
+          1008,
+          3140,
+          498,
+          2049,
+          19174,
+          19724,
+          816,
+          1443,
+          24832,
+          244,
+          276
         ],
-        "drawCalls": 31,
-        "tris": 31630,
-        "fps": 0,
-        "heapMB": 14.5,
+        "chunkTrisFar": [
+          1625,
+          2335,
+          5398,
+          1308,
+          2591,
+          1364,
+          120,
+          74,
+          164,
+          60,
+          203,
+          1820,
+          1534,
+          46,
+          257,
+          2998,
+          16,
+          50
+        ],
+        "lod": {
+          "near": 2,
+          "far": 16
+        },
+        "drawCalls": 27,
+        "tris": 128713,
+        "fps": 5,
+        "frameMs": 89.42,
+        "heapMB": 117.3,
         "bench": {
           "streaming": [
             {
               "radiusM": 160,
               "chunks": 2,
-              "tris": 3696,
-              "estDrawCalls": 4
+              "tris": 52279,
+              "estDrawCalls": 2
             },
             {
               "radiusM": 320,
               "chunks": 7,
-              "tris": 17554,
-              "estDrawCalls": 14
+              "tris": 184671,
+              "estDrawCalls": 7
             },
             {
               "radiusM": 640,
               "chunks": 18,
-              "tris": 23458,
-              "estDrawCalls": 36
+              "tris": 234435,
+              "estDrawCalls": 18
             },
             {
               "radiusM": 99999,
               "chunks": 18,
-              "tris": 23458,
-              "estDrawCalls": 36
+              "tris": 234435,
+              "estDrawCalls": 18
             }
           ],
           "otherArea": {
             "area": "damascus",
-            "loadMs": 4.1,
-            "parseMs": 0.8,
+            "loadMs": 8.4,
+            "parseMs": 0.9,
             "bytes": 121129,
-            "buildMs": 47.7,
+            "buildMs": 252.4,
             "buildings": 406,
             "roads": 101,
             "chunks": 18,
-            "tris": 14126,
-            "failedBuildings": 0
+            "trisNear": 176836,
+            "trisFar": 15140,
+            "failedBuildings": 0,
+            "details": {
+              "buildings": 406,
+              "windows": 15610,
+              "doors": 4162,
+              "shops": 1377,
+              "balconies": 2079,
+              "awnings": 753,
+              "roofs": 399,
+              "hips": 7,
+              "stairs": 49,
+              "failed": 0,
+              "roads": 101
+            }
+          },
+          "totals": {
+            "chunks": 18,
+            "trisNear": 234435,
+            "trisFar": 21963,
+            "details": {
+              "buildings": 1201,
+              "windows": 18199,
+              "doors": 6033,
+              "shops": 2500,
+              "balconies": 2533,
+              "awnings": 1319,
+              "roofs": 1037,
+              "hips": 164,
+              "stairs": 49,
+              "failed": 0,
+              "roads": 68
+            },
+            "props": {
+              "lamps": 619,
+              "signs": 120,
+              "trees": 101,
+              "tanks": 357,
+              "dishes": 226,
+              "antennas": 168,
+              "stalls": 16
+            }
           }
         },
+        "details": {
+          "buildings": 1201,
+          "windows": 18199,
+          "doors": 6033,
+          "shops": 2500,
+          "balconies": 2533,
+          "awnings": 1319,
+          "roofs": 1037,
+          "hips": 164,
+          "stairs": 49,
+          "failed": 0,
+          "roads": 68
+        },
+        "props": {
+          "lamps": 619,
+          "signs": 120,
+          "trees": 101,
+          "tanks": 357,
+          "dishes": 226,
+          "antennas": 168,
+          "stalls": 16
+        },
+        "player": null,
         "dem": {
           "min": 381.3,
           "max": 401.5,
@@ -393,39 +716,80 @@
           {
             "radiusM": 160,
             "chunks": 2,
-            "tris": 3696,
-            "estDrawCalls": 4
+            "tris": 52279,
+            "estDrawCalls": 2
           },
           {
             "radiusM": 320,
             "chunks": 7,
-            "tris": 17554,
-            "estDrawCalls": 14
+            "tris": 184671,
+            "estDrawCalls": 7
           },
           {
             "radiusM": 640,
             "chunks": 18,
-            "tris": 23458,
-            "estDrawCalls": 36
+            "tris": 234435,
+            "estDrawCalls": 18
           },
           {
             "radiusM": 99999,
             "chunks": 18,
-            "tris": 23458,
-            "estDrawCalls": 36
+            "tris": 234435,
+            "estDrawCalls": 18
           }
         ],
         "otherArea": {
           "area": "damascus",
-          "loadMs": 4.1,
-          "parseMs": 0.8,
+          "loadMs": 8.4,
+          "parseMs": 0.9,
           "bytes": 121129,
-          "buildMs": 47.7,
+          "buildMs": 252.4,
           "buildings": 406,
           "roads": 101,
           "chunks": 18,
-          "tris": 14126,
-          "failedBuildings": 0
+          "trisNear": 176836,
+          "trisFar": 15140,
+          "failedBuildings": 0,
+          "details": {
+            "buildings": 406,
+            "windows": 15610,
+            "doors": 4162,
+            "shops": 1377,
+            "balconies": 2079,
+            "awnings": 753,
+            "roofs": 399,
+            "hips": 7,
+            "stairs": 49,
+            "failed": 0,
+            "roads": 101
+          }
+        },
+        "totals": {
+          "chunks": 18,
+          "trisNear": 234435,
+          "trisFar": 21963,
+          "details": {
+            "buildings": 1201,
+            "windows": 18199,
+            "doors": 6033,
+            "shops": 2500,
+            "balconies": 2533,
+            "awnings": 1319,
+            "roofs": 1037,
+            "hips": 164,
+            "stairs": 49,
+            "failed": 0,
+            "roads": 68
+          },
+          "props": {
+            "lamps": 619,
+            "signs": 120,
+            "trees": 101,
+            "tanks": 357,
+            "dishes": 226,
+            "antennas": 168,
+            "stalls": 16
+          }
         }
       },
       "consoleErrors": [],

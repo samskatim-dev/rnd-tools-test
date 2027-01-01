@@ -1,13 +1,13 @@
 {
-  "ranAt": "2027-01-01T18:54:49Z",
+  "ranAt": "2027-01-01T18:26:34Z",
   "python": "3.11.18",
   "tests": {
     "rembg": {
       "ok": true,
       "version": "2.0.91",
       "model": "u2netp",
-      "modelLoadMs": 289,
-      "inferMs": 324,
+      "modelLoadMs": 385,
+      "inferMs": 223,
       "inSize": [
         640,
         360
@@ -20,7 +20,7 @@
       "torchvision": "0.29.2+cpu",
       "cudaAvailable": false,
       "threads": 2,
-      "weightsDownloadMs": 377,
+      "weightsDownloadMs": 638,
       "weightsBytes": 67040989,
       "ok": true,
       "inSize": [
@@ -31,9 +31,9 @@
         384,
         384
       ],
-      "ms": 2177,
-      "estSecPerMP": 236.3,
-      "outBytes": 72476
+      "ms": 1261,
+      "estSecPerMP": 136.9,
+      "outBytes": 72484
     }
   },
   "subject": "shots/t1-idle.png"
