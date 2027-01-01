@@ -1,0 +1,180 @@
+{
+  "ranAt": "2027-01-01T14:31:32.495Z",
+  "apps": {
+    "t1": {
+      "error": null,
+      "running": {
+        "running": true,
+        "chars": 1,
+        "frames": 38,
+        "simSeconds": 2.98,
+        "wallFps": 12.5,
+        "updateMsPerFrame": 2.039,
+        "msPerCharFrame": 2.0395,
+        "warnings": []
+      },
+      "stopped": {
+        "running": false,
+        "chars": 1,
+        "frames": 24,
+        "simSeconds": 2.29,
+        "wallFps": 0,
+        "updateMsPerFrame": 21.967,
+        "msPerCharFrame": 21.9667,
+        "warnings": [
+          "Left knee bent 30.84° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
+          "Left knee bent 46.36° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
+          "The toes of the left foot are not at ground level (0.07 m): in the rest pose the feet must be flat.",
+          "Left knee bent 46.36° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
+          "The toes of the left foot are not at ground level (0.07 m): in the rest pose the feet must be flat."
+        ]
+      },
+      "bench": [
+        {
+          "chars": 1,
+          "msPerCharFrame": 1.6958,
+          "updateMsPerFrame": 1.696,
+          "wallFps": 10
+        },
+        {
+          "chars": 4,
+          "msPerCharFrame": 1.7583,
+          "updateMsPerFrame": 7.033,
+          "wallFps": 5.1
+        },
+        {
+          "chars": 10,
+          "msPerCharFrame": 1.0496,
+          "updateMsPerFrame": 10.496,
+          "wallFps": 2.8
+        },
+        {
+          "chars": 20,
+          "msPerCharFrame": 1.0983,
+          "updateMsPerFrame": 21.967,
+          "wallFps": 1.4
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "t2": {
+      "error": "b.getTerrainHeight is not a function",
+      "running": {
+        "terrainMs": 27.4,
+        "fps": 8.5,
+        "running": true,
+        "frames": 21
+      },
+      "stopped": {
+        "terrainMs": 27.4,
+        "fps": 0,
+        "running": false,
+        "frames": 30
+      },
+      "bench": {
+        "g24": [
+          {
+            "seed": 1,
+            "ok": true,
+            "ms": 10.1
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "ms": 5.7
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "ms": 4.9
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "ms": 6.7
+          },
+          {
+            "seed": 5,
+            "ok": true,
+            "ms": 7.1
+          },
+          {
+            "seed": 6,
+            "ok": true,
+            "ms": 3.3
+          },
+          {
+            "seed": 7,
+            "ok": true,
+            "ms": 2.7
+          },
+          {
+            "seed": 8,
+            "ok": true,
+            "ms": 2.9
+          }
+        ],
+        "g48": [
+          {
+            "seed": 1,
+            "ok": true,
+            "ms": 13.4
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "ms": 11.5
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "ms": 18.1
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "t3": {
+      "error": null,
+      "running": {
+        "running": true,
+        "index": 7,
+        "total": 200,
+        "label": "JSON/balance/KneeObserve",
+        "duration": 5.38,
+        "rows": 324,
+        "frames": 4,
+        "updateMsPerFrame": 0.525,
+        "fps": 1,
+        "joints": 51
+      },
+      "stopped": {
+        "running": false,
+        "index": 8,
+        "total": 200,
+        "label": "JSON/balance/LowTurn",
+        "duration": 7.03,
+        "rows": 423,
+        "frames": 91,
+        "updateMsPerFrame": 0.147,
+        "fps": 0,
+        "joints": 51
+      },
+      "loadAll": {
+        "total": 200,
+        "ok": 200,
+        "bad": 0,
+        "avgFrames": 362.1,
+        "avgDuration": 6,
+        "totalMs": 5793,
+        "totalMB": 133.8,
+        "bvhFiles": 200,
+        "errors": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  }
+}
