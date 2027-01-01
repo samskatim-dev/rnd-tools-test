@@ -1,0 +1,20 @@
+{
+  "name": "rnd-tools-test",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepare-deps": "node scripts/prepare-deps.mjs",
+    "build": "vite build",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "fastnoise-lite": "^1.1.1",
+    "three": "^0.186.1",
+    "three.terrain.js": "^3.1.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "vite": "^6.3.5"
+  }
+}
