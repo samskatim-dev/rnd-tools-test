@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RND · اختبار ٣ أدوات (عالم + شخصيات)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:#0b0e13; color:#e6edf3; padding:24px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  p.sub { color:#8b98a5; margin:0 0 20px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; max-width:1000px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:#141a22; border:1px solid #243040; border-radius:14px; padding:16px; }
+  a.card:hover { border-color:#3f6ad8; }
+  .card h2 { font-size:16px; margin:0 0 6px; }
+  .card p { font-size:13px; color:#9fb0c2; margin:0; line-height:1.6; }
+  .tag { display:inline-block; font-size:11px; background:#1e2b3d; color:#7fb3ff; border-radius:6px; padding:2px 8px; margin-bottom:8px; }
+</style>
+</head>
+<body>
+  <h1>مركز الاختبار — ٣ أدوات بـthree.js</h1>
+  <p class="sub">كل صفحة فيها تشغيل/إيقاف، قياس FPS وms، وفحص ذرّي معزول. النتائج المحفوظة من آخر تشغيل بالريبو: shots/report.json</p>
+  <div class="grid">
+    <a class="card" href="./t1/">
+      <span class="tag">T1 · حركة الشخصية</span>
+      <h2>three-procedural-locomotion</h2>
+      <p>شخصية بشرية (ريج Mixamo) تمشي/تجري/تقفز بلا أنيميشن مجمّد — قياس ms لكل شخصية مع 1 و4 و10 و20 شخصية.</p>
+    </a>
+    <a class="card" href="./t2/">
+      <span class="tag">T2 · العالم</span>
+      <h2>three-wfc + THREE.Terrain + FastNoiseLite</h2>
+      <p>توليد قرية ٢٤×٢٤ (شوارع/بيوت/حدائق) بـWFC فوق تضاريس FastNoiseLite من THREE.Terrain — قياس وقت الحل.</p>
+    </a>
+    <a class="card" href="./t3/">
+      <span class="tag">T3 · الحركات</span>
+      <h2>Ajian-Motion (٢٠٠ حركة)</h2>
+      <p>تحميل حركات JSON وعرضها على هيكل ٥١ مفصل بـthree.js مع تبديل — تحميل الـ٢٠٠ كلها وقياس الوقت والأخطاء.</p>
+    </a>
+  </div>
+</body>
+</html>
