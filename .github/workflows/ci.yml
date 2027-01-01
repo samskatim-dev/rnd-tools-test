@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -49,6 +49,24 @@ jobs:
 
       - name: Headless test t4+t5 (Rapier, OSM+DEM map)
         run: node scripts/test-szow.mjs
+
+      - name: T5 visual stage test (desktop + mobile + perf)
+        if: always()
+        run: node scripts/test-t5.mjs
+
+      - name: Commit shots (early)
+        if: always()
+        run: |
+          git config user.name "pally-bot"
+          git config user.email "pally-bot@users.noreply.github.com"
+          git add -A shots deps.generated.json public/t5 || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "shots: early t5 run" || true
+          git fetch origin main
+          git reset --mixed FETCH_HEAD
+          git add -A shots deps.generated.json public/t5 || true
+          git commit -m "shots: early t5 run" || true
+          git push origin HEAD:main
 
       - name: Python tools test (rembg + Real-ESRGAN, CPU)
         continue-on-error: true
