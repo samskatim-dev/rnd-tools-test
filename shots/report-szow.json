@@ -1,17 +1,17 @@
 {
-  "ranAt": "2027-01-01T18:24:27.358Z",
+  "ranAt": "2027-01-01T18:52:54.150Z",
   "apps": {
     "t4": {
       "error": null,
       "running": {
         "version": "0.21.0",
-        "initMs": 40.1,
+        "initMs": 42.6,
         "running": true,
         "boxes": 120,
         "bodies": 122,
-        "stepMs": 1.338,
-        "fps": 31.5,
-        "frames": 17,
+        "stepMs": 12.379,
+        "fps": 17.9,
+        "frames": 8,
         "drawCalls": 4,
         "tris": 1754,
         "heapMB": 18.4,
@@ -19,11 +19,11 @@
       },
       "stopped": {
         "version": "0.21.0",
-        "initMs": 40.1,
+        "initMs": 42.6,
         "running": false,
         "boxes": 120,
         "bodies": 122,
-        "stepMs": 0.802,
+        "stepMs": 4.006,
         "fps": 0,
         "frames": 1,
         "drawCalls": 4,
@@ -31,30 +31,30 @@
         "heapMB": 18.4,
         "bench": {
           "version": "0.21.0",
-          "initMs": 40.1,
+          "initMs": 42.6,
           "stepBench": [
             {
               "boxes": 50,
-              "msPerStep": 0.183
+              "msPerStep": 0.434
             },
             {
               "boxes": 120,
-              "msPerStep": 0.519
+              "msPerStep": 1.028
             },
             {
               "boxes": 300,
-              "msPerStep": 1.143
+              "msPerStep": 2.098
             }
           ],
           "heightfield": {
             "n": 32,
             "heights": 1089,
             "buildMs": 0.3,
-            "msPerStepWith120Boxes": 0.2
+            "msPerStepWith120Boxes": 0.307
           },
           "charCtl": {
             "moves": 600,
-            "msPerMove": 0.0135,
+            "msPerMove": 0.0275,
             "grounded": true
           },
           "heapMB": 18.4,
@@ -63,30 +63,30 @@
       },
       "bench": {
         "version": "0.21.0",
-        "initMs": 40.1,
+        "initMs": 42.6,
         "stepBench": [
           {
             "boxes": 50,
-            "msPerStep": 0.183
+            "msPerStep": 0.434
           },
           {
             "boxes": 120,
-            "msPerStep": 0.519
+            "msPerStep": 1.028
           },
           {
             "boxes": 300,
-            "msPerStep": 1.143
+            "msPerStep": 2.098
           }
         ],
         "heightfield": {
           "n": 32,
           "heights": 1089,
           "buildMs": 0.3,
-          "msPerStepWith120Boxes": 0.2
+          "msPerStepWith120Boxes": 0.307
         },
         "charCtl": {
           "moves": 600,
-          "msPerMove": 0.0135,
+          "msPerMove": 0.0275,
           "grounded": true
         },
         "heapMB": 18.4,
@@ -100,10 +100,10 @@
       "running": {
         "area": "damascus",
         "running": true,
-        "loadMs": 8.5,
+        "loadMs": 8.2,
         "parseMs": 0.6,
-        "buildMs": 28.8,
-        "terrainBuildMs": 9.7,
+        "buildMs": 42.5,
+        "terrainBuildMs": 13.7,
         "bytes": 121129,
         "buildings": 406,
         "roads": 101,
@@ -130,8 +130,8 @@
         ],
         "drawCalls": 28,
         "tris": 22318,
-        "fps": 16.9,
-        "heapMB": 10.1,
+        "fps": 12,
+        "heapMB": 11.3,
         "bench": null,
         "dem": {
           "min": 686,
@@ -142,10 +142,10 @@
       "stopped": {
         "area": "damascus",
         "running": false,
-        "loadMs": 8.5,
+        "loadMs": 8.2,
         "parseMs": 0.6,
-        "buildMs": 28.8,
-        "terrainBuildMs": 9.7,
+        "buildMs": 42.5,
+        "terrainBuildMs": 13.7,
         "bytes": 121129,
         "buildings": 406,
         "roads": 101,
@@ -173,7 +173,7 @@
         "drawCalls": 28,
         "tris": 22318,
         "fps": 0,
-        "heapMB": 10.1,
+        "heapMB": 11.3,
         "bench": {
           "streaming": [
             {
@@ -203,10 +203,10 @@
           ],
           "otherArea": {
             "area": "aleppo",
-            "loadMs": 17.9,
-            "parseMs": 1.1,
+            "loadMs": 24.2,
+            "parseMs": 1.5,
             "bytes": 206373,
-            "buildMs": 52.3,
+            "buildMs": 84.2,
             "buildings": 1201,
             "roads": 68,
             "chunks": 18,
@@ -249,10 +249,10 @@
         ],
         "otherArea": {
           "area": "aleppo",
-          "loadMs": 17.9,
-          "parseMs": 1.1,
+          "loadMs": 24.2,
+          "parseMs": 1.5,
           "bytes": 206373,
-          "buildMs": 52.3,
+          "buildMs": 84.2,
           "buildings": 1201,
           "roads": 68,
           "chunks": 18,
@@ -268,10 +268,10 @@
       "running": {
         "area": "aleppo",
         "running": true,
-        "loadMs": 4.6,
-        "parseMs": 0.9,
-        "buildMs": 46.9,
-        "terrainBuildMs": 10.4,
+        "loadMs": 5.5,
+        "parseMs": 1.5,
+        "buildMs": 61,
+        "terrainBuildMs": 13.5,
         "bytes": 206373,
         "buildings": 1201,
         "roads": 68,
@@ -298,8 +298,8 @@
         ],
         "drawCalls": 31,
         "tris": 31630,
-        "fps": 15.6,
-        "heapMB": 15.4,
+        "fps": 9.6,
+        "heapMB": 14.5,
         "bench": null,
         "dem": {
           "min": 381.3,
@@ -310,10 +310,10 @@
       "stopped": {
         "area": "aleppo",
         "running": false,
-        "loadMs": 4.6,
-        "parseMs": 0.9,
-        "buildMs": 46.9,
-        "terrainBuildMs": 10.4,
+        "loadMs": 5.5,
+        "parseMs": 1.5,
+        "buildMs": 61,
+        "terrainBuildMs": 13.5,
         "bytes": 206373,
         "buildings": 1201,
         "roads": 68,
@@ -341,7 +341,7 @@
         "drawCalls": 31,
         "tris": 31630,
         "fps": 0,
-        "heapMB": 15.4,
+        "heapMB": 14.5,
         "bench": {
           "streaming": [
             {
@@ -371,10 +371,10 @@
           ],
           "otherArea": {
             "area": "damascus",
-            "loadMs": 5.6,
-            "parseMs": 0.5,
+            "loadMs": 4.1,
+            "parseMs": 0.8,
             "bytes": 121129,
-            "buildMs": 35.8,
+            "buildMs": 47.7,
             "buildings": 406,
             "roads": 101,
             "chunks": 18,
@@ -417,10 +417,10 @@
         ],
         "otherArea": {
           "area": "damascus",
-          "loadMs": 5.6,
-          "parseMs": 0.5,
+          "loadMs": 4.1,
+          "parseMs": 0.8,
           "bytes": 121129,
-          "buildMs": 35.8,
+          "buildMs": 47.7,
           "buildings": 406,
           "roads": 101,
           "chunks": 18,
