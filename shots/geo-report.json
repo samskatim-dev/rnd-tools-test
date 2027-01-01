@@ -1,0 +1,120 @@
+{
+  "ranAt": "2027-01-01T18:23:40.867Z",
+  "areas": {
+    "damascus": {
+      "id": "damascus",
+      "name": "دمشق — المدينة القديمة (الجامع الأموي)",
+      "bbox": [
+        33.5078,
+        36.3022,
+        33.5126,
+        36.3096
+      ],
+      "normalizeMs": 7,
+      "source": "overpass: https://overpass-api.de/api/interpreter",
+      "osmMs": 1321,
+      "osmBytes": 430593,
+      "osmElements": 507,
+      "buildings": 406,
+      "roads": 101,
+      "roadsByClass": {
+        "pedestrian": 68,
+        "residential": 13,
+        "unclassified": 1,
+        "tertiary": 2,
+        "footway": 11,
+        "steps": 5,
+        "service": 1
+      },
+      "buildingHeight": {
+        "min": 3,
+        "median": 7,
+        "max": 42
+      },
+      "dem": {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4922/3285.png",
+        "z": 13,
+        "tile": [
+          4922,
+          3285
+        ],
+        "ms": 170,
+        "bytes": 23070,
+        "png": [
+          256,
+          256
+        ],
+        "n": 65,
+        "min": 686,
+        "max": 702,
+        "mean": 695.2
+      },
+      "outBytes": 121129,
+      "ok": true
+    },
+    "aleppo": {
+      "id": "aleppo",
+      "name": "حلب — المدينة القديمة (الجامع الكبير)",
+      "bbox": [
+        36.1968,
+        37.1525,
+        36.2016,
+        37.1599
+      ],
+      "normalizeMs": 6,
+      "source": "overpass: https://overpass-api.de/api/interpreter",
+      "osmMs": 285,
+      "osmBytes": 851855,
+      "osmElements": 1268,
+      "buildings": 1201,
+      "roads": 68,
+      "roadsByClass": {
+        "tertiary": 5,
+        "pedestrian": 25,
+        "residential": 38
+      },
+      "buildingHeight": {
+        "min": 7,
+        "median": 7,
+        "max": 7
+      },
+      "dem": {
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/4941/3211.png",
+        "z": 13,
+        "tile": [
+          4941,
+          3211
+        ],
+        "ms": 109,
+        "bytes": 97537,
+        "png": [
+          256,
+          256
+        ],
+        "n": 65,
+        "min": 381.3,
+        "max": 401.5,
+        "mean": 391.3
+      },
+      "outBytes": 206373,
+      "ok": true
+    }
+  },
+  "endpoints": [
+    {
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "ok": true,
+      "ms": 1321,
+      "bytes": 430593,
+      "elements": 507
+    },
+    {
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "ok": true,
+      "ms": 285,
+      "bytes": 851855,
+      "elements": 1268
+    }
+  ],
+  "errors": []
+}

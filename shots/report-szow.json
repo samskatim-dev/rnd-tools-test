@@ -1,0 +1,435 @@
+{
+  "ranAt": "2027-01-01T18:24:27.358Z",
+  "apps": {
+    "t4": {
+      "error": null,
+      "running": {
+        "version": "0.21.0",
+        "initMs": 40.1,
+        "running": true,
+        "boxes": 120,
+        "bodies": 122,
+        "stepMs": 1.338,
+        "fps": 31.5,
+        "frames": 17,
+        "drawCalls": 4,
+        "tris": 1754,
+        "heapMB": 18.4,
+        "bench": null
+      },
+      "stopped": {
+        "version": "0.21.0",
+        "initMs": 40.1,
+        "running": false,
+        "boxes": 120,
+        "bodies": 122,
+        "stepMs": 0.802,
+        "fps": 0,
+        "frames": 1,
+        "drawCalls": 4,
+        "tris": 1754,
+        "heapMB": 18.4,
+        "bench": {
+          "version": "0.21.0",
+          "initMs": 40.1,
+          "stepBench": [
+            {
+              "boxes": 50,
+              "msPerStep": 0.183
+            },
+            {
+              "boxes": 120,
+              "msPerStep": 0.519
+            },
+            {
+              "boxes": 300,
+              "msPerStep": 1.143
+            }
+          ],
+          "heightfield": {
+            "n": 32,
+            "heights": 1089,
+            "buildMs": 0.3,
+            "msPerStepWith120Boxes": 0.2
+          },
+          "charCtl": {
+            "moves": 600,
+            "msPerMove": 0.0135,
+            "grounded": true
+          },
+          "heapMB": 18.4,
+          "heapMBEnd": 18.4
+        }
+      },
+      "bench": {
+        "version": "0.21.0",
+        "initMs": 40.1,
+        "stepBench": [
+          {
+            "boxes": 50,
+            "msPerStep": 0.183
+          },
+          {
+            "boxes": 120,
+            "msPerStep": 0.519
+          },
+          {
+            "boxes": 300,
+            "msPerStep": 1.143
+          }
+        ],
+        "heightfield": {
+          "n": 32,
+          "heights": 1089,
+          "buildMs": 0.3,
+          "msPerStepWith120Boxes": 0.2
+        },
+        "charCtl": {
+          "moves": 600,
+          "msPerMove": 0.0135,
+          "grounded": true
+        },
+        "heapMB": 18.4,
+        "heapMBEnd": 18.4
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "t5-damascus": {
+      "error": null,
+      "running": {
+        "area": "damascus",
+        "running": true,
+        "loadMs": 8.5,
+        "parseMs": 0.6,
+        "buildMs": 28.8,
+        "terrainBuildMs": 9.7,
+        "bytes": 121129,
+        "buildings": 406,
+        "roads": 101,
+        "chunks": 18,
+        "chunkTris": [
+          1662,
+          3296,
+          3386,
+          386,
+          1638,
+          110,
+          2664,
+          232,
+          58,
+          360,
+          76,
+          12,
+          66,
+          44,
+          68,
+          56,
+          10,
+          2
+        ],
+        "drawCalls": 28,
+        "tris": 22318,
+        "fps": 16.9,
+        "heapMB": 10.1,
+        "bench": null,
+        "dem": {
+          "min": 686,
+          "max": 702,
+          "n": 65
+        }
+      },
+      "stopped": {
+        "area": "damascus",
+        "running": false,
+        "loadMs": 8.5,
+        "parseMs": 0.6,
+        "buildMs": 28.8,
+        "terrainBuildMs": 9.7,
+        "bytes": 121129,
+        "buildings": 406,
+        "roads": 101,
+        "chunks": 18,
+        "chunkTris": [
+          1662,
+          3296,
+          3386,
+          386,
+          1638,
+          110,
+          2664,
+          232,
+          58,
+          360,
+          76,
+          12,
+          66,
+          44,
+          68,
+          56,
+          10,
+          2
+        ],
+        "drawCalls": 28,
+        "tris": 22318,
+        "fps": 0,
+        "heapMB": 10.1,
+        "bench": {
+          "streaming": [
+            {
+              "radiusM": 160,
+              "chunks": 2,
+              "tris": 5048,
+              "estDrawCalls": 4
+            },
+            {
+              "radiusM": 320,
+              "chunks": 7,
+              "tris": 13100,
+              "estDrawCalls": 14
+            },
+            {
+              "radiusM": 640,
+              "chunks": 17,
+              "tris": 14070,
+              "estDrawCalls": 34
+            },
+            {
+              "radiusM": 99999,
+              "chunks": 18,
+              "tris": 14126,
+              "estDrawCalls": 36
+            }
+          ],
+          "otherArea": {
+            "area": "aleppo",
+            "loadMs": 17.9,
+            "parseMs": 1.1,
+            "bytes": 206373,
+            "buildMs": 52.3,
+            "buildings": 1201,
+            "roads": 68,
+            "chunks": 18,
+            "tris": 23458,
+            "failedBuildings": 0
+          }
+        },
+        "dem": {
+          "min": 686,
+          "max": 702,
+          "n": 65
+        }
+      },
+      "bench": {
+        "streaming": [
+          {
+            "radiusM": 160,
+            "chunks": 2,
+            "tris": 5048,
+            "estDrawCalls": 4
+          },
+          {
+            "radiusM": 320,
+            "chunks": 7,
+            "tris": 13100,
+            "estDrawCalls": 14
+          },
+          {
+            "radiusM": 640,
+            "chunks": 17,
+            "tris": 14070,
+            "estDrawCalls": 34
+          },
+          {
+            "radiusM": 99999,
+            "chunks": 18,
+            "tris": 14126,
+            "estDrawCalls": 36
+          }
+        ],
+        "otherArea": {
+          "area": "aleppo",
+          "loadMs": 17.9,
+          "parseMs": 1.1,
+          "bytes": 206373,
+          "buildMs": 52.3,
+          "buildings": 1201,
+          "roads": 68,
+          "chunks": 18,
+          "tris": 23458,
+          "failedBuildings": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "t5-aleppo": {
+      "error": null,
+      "running": {
+        "area": "aleppo",
+        "running": true,
+        "loadMs": 4.6,
+        "parseMs": 0.9,
+        "buildMs": 46.9,
+        "terrainBuildMs": 10.4,
+        "bytes": 206373,
+        "buildings": 1201,
+        "roads": 68,
+        "chunks": 18,
+        "chunkTris": [
+          1682,
+          2172,
+          6242,
+          1570,
+          2760,
+          1524,
+          112,
+          88,
+          208,
+          28,
+          100,
+          1880,
+          1294,
+          56,
+          216,
+          3492,
+          20,
+          14
+        ],
+        "drawCalls": 31,
+        "tris": 31630,
+        "fps": 15.6,
+        "heapMB": 15.4,
+        "bench": null,
+        "dem": {
+          "min": 381.3,
+          "max": 401.5,
+          "n": 65
+        }
+      },
+      "stopped": {
+        "area": "aleppo",
+        "running": false,
+        "loadMs": 4.6,
+        "parseMs": 0.9,
+        "buildMs": 46.9,
+        "terrainBuildMs": 10.4,
+        "bytes": 206373,
+        "buildings": 1201,
+        "roads": 68,
+        "chunks": 18,
+        "chunkTris": [
+          1682,
+          2172,
+          6242,
+          1570,
+          2760,
+          1524,
+          112,
+          88,
+          208,
+          28,
+          100,
+          1880,
+          1294,
+          56,
+          216,
+          3492,
+          20,
+          14
+        ],
+        "drawCalls": 31,
+        "tris": 31630,
+        "fps": 0,
+        "heapMB": 15.4,
+        "bench": {
+          "streaming": [
+            {
+              "radiusM": 160,
+              "chunks": 2,
+              "tris": 3696,
+              "estDrawCalls": 4
+            },
+            {
+              "radiusM": 320,
+              "chunks": 7,
+              "tris": 17554,
+              "estDrawCalls": 14
+            },
+            {
+              "radiusM": 640,
+              "chunks": 18,
+              "tris": 23458,
+              "estDrawCalls": 36
+            },
+            {
+              "radiusM": 99999,
+              "chunks": 18,
+              "tris": 23458,
+              "estDrawCalls": 36
+            }
+          ],
+          "otherArea": {
+            "area": "damascus",
+            "loadMs": 5.6,
+            "parseMs": 0.5,
+            "bytes": 121129,
+            "buildMs": 35.8,
+            "buildings": 406,
+            "roads": 101,
+            "chunks": 18,
+            "tris": 14126,
+            "failedBuildings": 0
+          }
+        },
+        "dem": {
+          "min": 381.3,
+          "max": 401.5,
+          "n": 65
+        }
+      },
+      "bench": {
+        "streaming": [
+          {
+            "radiusM": 160,
+            "chunks": 2,
+            "tris": 3696,
+            "estDrawCalls": 4
+          },
+          {
+            "radiusM": 320,
+            "chunks": 7,
+            "tris": 17554,
+            "estDrawCalls": 14
+          },
+          {
+            "radiusM": 640,
+            "chunks": 18,
+            "tris": 23458,
+            "estDrawCalls": 36
+          },
+          {
+            "radiusM": 99999,
+            "chunks": 18,
+            "tris": 23458,
+            "estDrawCalls": 36
+          }
+        ],
+        "otherArea": {
+          "area": "damascus",
+          "loadMs": 5.6,
+          "parseMs": 0.5,
+          "bytes": 121129,
+          "buildMs": 35.8,
+          "buildings": 406,
+          "roads": 101,
+          "chunks": 18,
+          "tris": 14126,
+          "failedBuildings": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  }
+}
