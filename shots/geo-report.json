@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-01T18:56:46.154Z",
+  "ranAt": "2027-01-01T19:03:29.124Z",
   "areas": {
     "damascus": {
       "id": "damascus",
@@ -11,9 +11,9 @@
         36.3096
       ],
       "normalizeMs": 7,
-      "source": "overpass: https://overpass-api.de/api/interpreter",
-      "osmMs": 1558,
-      "osmBytes": 430593,
+      "source": "overpass: https://overpass.kumi.systems/api/interpreter",
+      "osmMs": 3530,
+      "osmBytes": 430630,
       "osmElements": 507,
       "buildings": 406,
       "roads": 101,
@@ -38,7 +38,7 @@
           4922,
           3285
         ],
-        "ms": 252,
+        "ms": 250,
         "bytes": 23070,
         "png": [
           256,
@@ -49,7 +49,7 @@
         "max": 702,
         "mean": 695.2
       },
-      "outBytes": 121129,
+      "outBytes": 121135,
       "ok": true
     },
     "aleppo": {
@@ -61,12 +61,12 @@
         36.2016,
         37.1599
       ],
-      "normalizeMs": 10,
-      "source": "overpass: https://overpass-api.de/api/interpreter",
-      "osmMs": 1230,
-      "osmBytes": 851855,
-      "osmElements": 1268,
-      "buildings": 1201,
+      "normalizeMs": 6,
+      "source": "osm-api /map",
+      "osmMs": 1283,
+      "osmBytes": 1750123,
+      "osmElements": 1287,
+      "buildings": 1192,
       "roads": 68,
       "roadsByClass": {
         "tertiary": 5,
@@ -85,7 +85,7 @@
           4941,
           3211
         ],
-        "ms": 162,
+        "ms": 165,
         "bytes": 97537,
         "png": [
           256,
@@ -96,24 +96,49 @@
         "max": 401.5,
         "mean": 391.3
       },
-      "outBytes": 206373,
+      "outBytes": 204396,
       "ok": true
     }
   },
   "endpoints": [
     {
       "endpoint": "https://overpass-api.de/api/interpreter",
+      "ok": false,
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "endpoint": "https://overpass.kumi.systems/api/interpreter",
       "ok": true,
-      "ms": 1558,
-      "bytes": 430593,
+      "ms": 3530,
+      "bytes": 430630,
       "elements": 507
     },
     {
       "endpoint": "https://overpass-api.de/api/interpreter",
+      "ok": false,
+      "error": "TypeError: fetch failed"
+    },
+    {
+      "endpoint": "https://overpass.kumi.systems/api/interpreter",
+      "ok": false,
+      "error": "Error: HTTP 504"
+    },
+    {
+      "endpoint": "https://overpass.private.coffee/api/interpreter",
+      "ok": false,
+      "error": "Error: HTTP 504"
+    },
+    {
+      "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "ok": false,
+      "error": "Error: HTTP 504"
+    },
+    {
+      "endpoint": "osm-api /map",
       "ok": true,
-      "ms": 1230,
-      "bytes": 851855,
-      "elements": 1268
+      "ms": 1283,
+      "bytes": 1750123,
+      "elements": 1287
     }
   ],
   "errors": []
