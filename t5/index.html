@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T5 · خريطة سورية حقيقية (OSM + DEM) → three.js</title>
+<style>
+  html,body { margin:0; height:100%; background:#0b0f14; color:#e6edf3; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; overflow:hidden; }
+  #stage { position:fixed; inset:0; }
+  #hud { position:fixed; top:10px; right:10px; background:rgba(10,14,20,.74); border:1px solid #243040; border-radius:10px; padding:8px 12px; font-size:12px; line-height:1.7; white-space:pre-line; direction:ltr; text-align:left; max-width:380px; }
+  #bar { position:fixed; bottom:12px; right:12px; left:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  button, select { background:#1b2430; color:#e6edf3; border:1px solid #33455c; border-radius:9px; padding:8px 14px; font-size:14px; }
+  a.back { position:fixed; top:10px; left:10px; color:#7fb3ff; font-size:12px; text-decoration:none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud">جاري التحميل…</div>
+<div id="bar">
+  <button id="btnStart">تشغيل</button>
+  <button id="btnStop">إيقاف</button>
+  <button id="btnBench">قياس حلب + streaming</button>
+  <a class="back" href="../">رجوع</a>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RND · اختبار ٣ أدوات (عالم + شخصيات)</title>
+<title>RND · مركز اختبار أدوات لعبة سوريا (زومبي)</title>
 <style>
   :root { color-scheme: dark; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:#0b0e13; color:#e6edf3; padding:24px; }
@@ -18,7 +18,7 @@
 </style>
 </head>
 <body>
-  <h1>مركز الاختبار — ٣ أدوات بـthree.js</h1>
+  <h1>مركز الاختبار — أدوات SYRIA ZOMBIE OPEN WORLD</h1>
   <p class="sub">كل صفحة فيها تشغيل/إيقاف، قياس FPS وms، وفحص ذرّي معزول. النتائج المحفوظة من آخر تشغيل بالريبو: shots/report.json</p>
   <div class="grid">
     <a class="card" href="./t1/">
@@ -35,6 +35,21 @@
       <span class="tag">T3 · الحركات</span>
       <h2>Ajian-Motion (٢٠٠ حركة)</h2>
       <p>تحميل حركات JSON وعرضها على هيكل ٥١ مفصل بـthree.js مع تبديل — تحميل الـ٢٠٠ كلها وقياس الوقت والأخطاء.</p>
+    </a>
+    <a class="card" href="./t4/">
+      <span class="tag">T4 · الفيزياء</span>
+      <h2>Rapier 3D + three.js</h2>
+      <p>فيزياء WASM: زمن تحميل WASM، ms لكل step مع 50/120/300 صندوق، heightfield للتضاريس، وKinematicCharacterController — كل القياسات بالـCPU.</p>
+    </a>
+    <a class="card" href="./t5/">
+      <span class="tag">T5 · خريطة سورية حقيقية</span>
+      <h2>OSM + DEM → three.js chunks</h2>
+      <p>بيانات حقيقية من OpenStreetMap (مباني وطرق دمشق القديمة وحلب) + ارتفاعات Terrarium DEM: بناء chunks وقياس ms والمثلثات وdraw calls.</p>
+    </a>
+    <a class="card" href="./t5/?area=aleppo">
+      <span class="tag">T5 · حلب</span>
+      <h2>حلب — المدينة القديمة</h2>
+      <p>نفس خط الأنابيب على منطقة تانية (الجامع الكبير بحلب) للمقارنة.</p>
     </a>
   </div>
 </body>
