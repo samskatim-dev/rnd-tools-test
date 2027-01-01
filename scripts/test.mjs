@@ -37,7 +37,9 @@ function collect(page, bag) {
 
 async function openApp(context, rel, bag) {
   const page = await context.newPage();
+  page.setDefaultTimeout(120000);
   collect(page, bag);
+  console.log('[open]', rel);
   await page.goto(BASE + rel, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => window.__app && window.__app.ready === true, null, { timeout: 180000 });
   return page;
@@ -48,7 +50,7 @@ try {
   browser = await chromium.launch({
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'],
   });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  const context = await browser.newContext({ viewport: { width: 1024, height: 576 }, deviceScaleFactor: 1 });
 
   // t1
   {
@@ -58,7 +60,7 @@ try {
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(SHOTS, 't1-idle.png') });
     await page.evaluate(() => window.__app.start());
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(1500);
     const running = await page.evaluate(() => window.__app.stats());
     await page.screenshot({ path: path.join(SHOTS, 't1-run.png') });
     let bench = null;
@@ -72,6 +74,7 @@ try {
     const stopped = await page.evaluate(() => window.__app.stats());
     await page.screenshot({ path: path.join(SHOTS, 't1-stop.png') });
     report.apps.t1 = { error, running, stopped, bench, ...bag };
+    console.log('[t1 done]', JSON.stringify({ error, running, bench }).slice(0, 900));
     await page.close();
   }
 
@@ -83,7 +86,7 @@ try {
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(SHOTS, 't2-idle.png') });
     await page.evaluate(() => window.__app.start());
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(1200);
     const running = await page.evaluate(() => window.__app.stats());
     await page.screenshot({ path: path.join(SHOTS, 't2-run.png') });
     let bench = null;
@@ -96,6 +99,7 @@ try {
     await page.waitForTimeout(300);
     const stopped = await page.evaluate(() => window.__app.stats());
     report.apps.t2 = { error, running, stopped, bench, ...bag };
+    console.log('[t2 done]', JSON.stringify({ error, running, bench }).slice(0, 1400));
     await page.close();
   }
 
@@ -105,7 +109,7 @@ try {
     const page = await openApp(context, 't3/', bag);
     const error = await page.evaluate(() => window.__app.error || null);
     await page.evaluate(() => window.__app.start());
-    await page.waitForTimeout(2200);
+    await page.waitForTimeout(1200);
     const running = await page.evaluate(() => window.__app.stats());
     await page.screenshot({ path: path.join(SHOTS, 't3-run.png') });
     let loadAll = null;
@@ -116,13 +120,14 @@ try {
     }
     try {
       await page.evaluate(() => window.__app.next());
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(1000);
       await page.screenshot({ path: path.join(SHOTS, 't3-next.png') });
     } catch {}
     await page.evaluate(() => window.__app.stop());
     await page.waitForTimeout(300);
     const stopped = await page.evaluate(() => window.__app.stats());
     report.apps.t3 = { error, running, stopped, loadAll, ...bag };
+    console.log('[t3 done]', JSON.stringify({ error, running, loadAll }).slice(0, 900));
     await page.close();
   }
 

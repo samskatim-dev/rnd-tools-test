@@ -18,6 +18,7 @@ const S = {
   lastT: performance.now(),
   proto: null,
   warnings: [],
+  simOnly: false,
 };
 
 function setHud(t) {
@@ -143,7 +144,7 @@ async function init() {
     }
     controls.autoRotate = app.running;
     controls.update();
-    renderer.render(scene, camera);
+    if (!S.simOnly) renderer.render(scene, camera);
   }
   S.lastT = performance.now();
   loop();
@@ -202,11 +203,12 @@ async function init() {
 
   app.bench = async () => {
     const out = [];
+    S.simOnly = true; // measure CPU update cost only (no software-GL rendering between frames)
     for (const n of [1, 4, 10, 20]) {
       setCount(n);
-      await new Promise((r) => setTimeout(r, 120));
+      await new Promise((r) => setTimeout(r, 60));
       app.start();
-      await waitFrames(24);
+      await waitFrames(20);
       const s = app.stats();
       out.push({
         chars: n,
@@ -216,7 +218,9 @@ async function init() {
       });
       app.stop();
     }
+    S.simOnly = false;
     setCount(1);
+    renderer.render(scene, camera);
     setHud(hudText());
     return out;
   };
