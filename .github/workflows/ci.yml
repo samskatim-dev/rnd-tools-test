@@ -39,7 +39,7 @@ jobs:
         run: node scripts/fetch-osm.mjs
 
       - name: Unpack t5 fx12 bundle
-        run: base64 -d t5/main.fx12.gz.b64 | gunzip > t5/main.js
+        run: gzip -dc t5/main.fx12.gz.b64 > t5/main.js
 
       - name: Build site
         run: npm run build
