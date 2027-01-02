@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-01T19:19:41.299Z",
+  "ranAt": "2027-01-02T03:54:08.212Z",
   "areas": {
     "damascus": {
       "id": "damascus",
@@ -10,9 +10,9 @@
         33.5126,
         36.3096
       ],
-      "normalizeMs": 7,
+      "normalizeMs": 6,
       "source": "overpass: https://overpass-api.de/api/interpreter",
-      "osmMs": 1316,
+      "osmMs": 846,
       "osmBytes": 430593,
       "osmElements": 507,
       "buildings": 406,
@@ -38,7 +38,7 @@
           4922,
           3285
         ],
-        "ms": 161,
+        "ms": 128,
         "bytes": 23070,
         "png": [
           256,
@@ -61,9 +61,9 @@
         36.2016,
         37.1599
       ],
-      "normalizeMs": 7,
+      "normalizeMs": 6,
       "source": "overpass: https://overpass-api.de/api/interpreter",
-      "osmMs": 435,
+      "osmMs": 265,
       "osmBytes": 851855,
       "osmElements": 1268,
       "buildings": 1201,
@@ -85,7 +85,7 @@
           4941,
           3211
         ],
-        "ms": 111,
+        "ms": 83,
         "bytes": 97537,
         "png": [
           256,
@@ -104,14 +104,14 @@
     {
       "endpoint": "https://overpass-api.de/api/interpreter",
       "ok": true,
-      "ms": 1316,
+      "ms": 846,
       "bytes": 430593,
       "elements": 507
     },
     {
       "endpoint": "https://overpass-api.de/api/interpreter",
       "ok": true,
-      "ms": 435,
+      "ms": 265,
       "bytes": 851855,
       "elements": 1268
     }
