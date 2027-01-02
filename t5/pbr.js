@@ -42,12 +42,12 @@ function makeGlowTexture() {
   // right half (u 0.5..1): soft white panel for glowing shop signs (tinted by vertex colour)
   const gx = 128;
   const gr = g.createRadialGradient(gx + 64, 64, 8, gx + 64, 64, 78);
-  gr.addColorStop(0, '#ffffff');
-  gr.addColorStop(0.7, '#f2f2f2');
-  gr.addColorStop(1, '#9a9a9a');
+  gr.addColorStop(0, '#d6d6d6');
+  gr.addColorStop(0.7, '#c6c6c6');
+  gr.addColorStop(1, '#7e7e7e');
   g.fillStyle = gr;
   g.fillRect(gx + 8, 10, 112, 108);
-  g.strokeStyle = '#ffffff'; g.lineWidth = 5;
+  g.strokeStyle = '#cccccc'; g.lineWidth = 5;
   g.strokeRect(gx + 8, 10, 112, 108);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -71,7 +71,8 @@ export function makePBRAtlas() {
   dg.drawImage(colorC, 0, 0, N, N);
   const src = dg.getImageData(0, 0, N, N).data;
 
-  const H = new Float32Array(N * N);
+  const H = new Float32Array(4096);
+  const Hh = new Float32Array(N * N);
   const tileOf = new Uint8Array(N * N);
   const cellN = N / GRID;
   for (let y = 0; y < N; y++) {
@@ -83,7 +84,7 @@ export function makePBRAtlas() {
       const p = i * 4;
       const a = src[p + 3] / 255;
       const lum = (0.299 * src[p] + 0.587 * src[p + 1] + 0.114 * src[p + 2]) / 255;
-      H[i] = a < 0.5 ? 0.04 : Math.max(0.02, lum);
+      Hh[i] = a < 0.5 ? 0.04 : Math.max(0.02, lum);
     }
   }
   const nrmC = document.createElement('canvas');
@@ -98,7 +99,7 @@ export function makePBRAtlas() {
     for (let x = 1; x < N - 1; x++) {
       const i = y * N + x;
       const t = tileOf[i];
-      const hL = H[i - 1], hR = H[i + 1], hU = H[i - N], hD = H[i + N];
+      const hL = Hh[i - 1], hR = Hh[i + 1], hU = Hh[i - N], hD = Hh[i + N];
       const k = 4.4;
       let nx = -(hR - hL) * k;
       let ny = (hD - hU) * k;
@@ -111,7 +112,7 @@ export function makePBRAtlas() {
       nImg.data[q + 2] = (nz * 0.5 + 0.5) * 255;
       nImg.data[q + 3] = 255;
 
-      const lap = (hL + hR + hU + hD) * 0.25 - H[i];
+      const lap = (hL + hR + hU + hD) * 0.25 - Hh[i];
       const fine = vnoise2(x * 0.09, y * 0.09, 3) * 0.55 + vnoise2(x * 0.37, y * 0.37, 9) * 0.45;
       let ao = AOB[t] * (1.0 - Math.max(0, lap) * 2.4) * (0.9 + 0.1 * fine);
       let rough = ROUGH[t] + (fine - 0.5) * 0.16;
@@ -122,7 +123,7 @@ export function makePBRAtlas() {
         ao *= 1 - wet * 0.16;
       }
       if (t === T.WIN || t === T.WIN_ARCH) {
-        const glass = H[i] < 0.12;
+        const glass = Hh[i] < 0.12;
         rough = glass ? 0.07 : 0.58;
         ao = 1;
       }
