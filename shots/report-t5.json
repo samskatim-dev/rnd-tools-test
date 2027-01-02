@@ -1,71 +1,339 @@
 {
-  "ranAt": "2027-01-02T04:03:16.710Z",
+  "ranAt": "2027-01-02T04:45:37.847Z",
   "runs": {
     "damascus": {
+      "perf": {
+        "q_low": {
+          "frames": 6,
+          "avgFrameMs": 474.65,
+          "p50Ms": 750.7,
+          "p95Ms": 769,
+          "p99Ms": 769,
+          "fps": 2.1,
+          "drawCalls": 22,
+          "tris": 117299,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 28,
+          "geometries": 37,
+          "textures": 13,
+          "mode": "walk",
+          "view": "first",
+          "preset": "low",
+          "weather": "clear",
+          "hour": 17,
+          "lod": {
+            "near": 1,
+            "far": 3,
+            "streamedOut": 14,
+            "frustumCulled": 0
+          },
+          "passes": 0,
+          "quality": "Low · halos · shadow 512 · refl off · noise 1oct",
+          "layers": {
+            "noise": "procedural fbm 1 oct",
+            "normalMap": false,
+            "roughnessMap": true,
+            "aoMap": false,
+            "shadows": "PCFSoft 512px, 62m near frustum",
+            "sss": true,
+            "fresnelRim": true,
+            "planarReflection": "fallback water (no reflector)",
+            "caustics": true,
+            "fog": "FogExp2 + height/noise local density",
+            "emissive": "halo sprites (no post bloom)",
+            "tonemapping": "ACESFilmic",
+            "gtao": false
+          }
+        },
+        "q_medium": {
+          "frames": 7,
+          "avgFrameMs": 375.46,
+          "p50Ms": 436.1,
+          "p95Ms": 946.6,
+          "p99Ms": 946.6,
+          "fps": 2.7,
+          "drawCalls": 22,
+          "tris": 121203,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 32,
+          "geometries": 37,
+          "textures": 13,
+          "mode": "walk",
+          "view": "first",
+          "preset": "medium",
+          "weather": "clear",
+          "hour": 17,
+          "lod": {
+            "near": 2,
+            "far": 2,
+            "streamedOut": 9,
+            "frustumCulled": 5
+          },
+          "passes": 0,
+          "quality": "Medium · halos · shadow 1024 · refl 128 · noise 2oct",
+          "layers": {
+            "noise": "procedural fbm 2 oct",
+            "normalMap": true,
+            "roughnessMap": true,
+            "aoMap": true,
+            "shadows": "PCFSoft 1024px, 82m near frustum",
+            "sss": true,
+            "fresnelRim": true,
+            "planarReflection": "Reflector 128px /6f",
+            "caustics": true,
+            "fog": "FogExp2 + height/noise local density",
+            "emissive": "halo sprites (no post bloom)",
+            "tonemapping": "ACESFilmic",
+            "gtao": false
+          }
+        },
+        "q_high": {
+          "frames": 5,
+          "avgFrameMs": 588.88,
+          "p50Ms": 528.3,
+          "p95Ms": 1639.2,
+          "p99Ms": 1639.2,
+          "fps": 1.7,
+          "drawCalls": 38,
+          "tris": 146447,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 40,
+          "geometries": 38,
+          "textures": 26,
+          "mode": "walk",
+          "view": "first",
+          "preset": "high",
+          "weather": "clear",
+          "hour": 17,
+          "lod": {
+            "near": 3,
+            "far": 3,
+            "streamedOut": 4,
+            "frustumCulled": 8
+          },
+          "passes": 3,
+          "quality": "High · bloom · shadow 2048 · refl 256 · noise 2oct",
+          "layers": {
+            "noise": "procedural fbm 2 oct",
+            "normalMap": true,
+            "roughnessMap": true,
+            "aoMap": true,
+            "shadows": "PCFSoft 2048px, 110m near frustum",
+            "sss": true,
+            "fresnelRim": true,
+            "planarReflection": "Reflector 256px /3f",
+            "caustics": true,
+            "fog": "FogExp2 + height/noise local density",
+            "emissive": "UnrealBloom 0.5 + halos",
+            "tonemapping": "ACESFilmic",
+            "gtao": false
+          }
+        },
+        "q_ultra": {
+          "frames": 6,
+          "avgFrameMs": 517.75,
+          "p50Ms": 393.5,
+          "p95Ms": 1199.4,
+          "p99Ms": 1199.4,
+          "fps": 1.9,
+          "drawCalls": 67,
+          "tris": 291476,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 47,
+          "geometries": 39,
+          "textures": 32,
+          "mode": "walk",
+          "view": "first",
+          "preset": "ultra",
+          "weather": "clear",
+          "hour": 17,
+          "lod": {
+            "near": 4,
+            "far": 3,
+            "streamedOut": 0,
+            "frustumCulled": 11
+          },
+          "passes": 4,
+          "quality": "Ultra · bloom+GTAO · shadow 4096 · refl 512 · noise 3oct",
+          "layers": {
+            "noise": "procedural fbm 3 oct",
+            "normalMap": true,
+            "roughnessMap": true,
+            "aoMap": true,
+            "shadows": "PCFSoft 4096px, 150m near frustum",
+            "sss": true,
+            "fresnelRim": true,
+            "planarReflection": "Reflector 512px /2f",
+            "caustics": true,
+            "fog": "FogExp2 + height/noise local density",
+            "emissive": "UnrealBloom 0.75 + halos",
+            "tonemapping": "ACESFilmic",
+            "gtao": "GTAO 0.5"
+          }
+        },
+        "rain_golden": {
+          "frames": 3,
+          "avgFrameMs": 835.1,
+          "p50Ms": 753.1,
+          "p95Ms": 1418.5,
+          "p99Ms": 1418.5,
+          "fps": 1.2,
+          "drawCalls": 39,
+          "tris": 146447,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 43,
+          "geometries": 40,
+          "textures": 27,
+          "mode": "walk",
+          "view": "first",
+          "preset": "high",
+          "weather": "rain",
+          "hour": 17,
+          "env": {
+            "hour": 17,
+            "weather": "rain",
+            "night": 0,
+            "wetness": 0.65,
+            "rain": 0.65,
+            "fogDensity": 2.705,
+            "exposure": 1.14,
+            "sunI": 1.5,
+            "shadowI": 0.45
+          }
+        },
+        "fog_golden": {
+          "frames": 3,
+          "avgFrameMs": 894.5,
+          "p50Ms": 744.9,
+          "p95Ms": 1479,
+          "p99Ms": 1479,
+          "fps": 1.1,
+          "drawCalls": 39,
+          "tris": 146447,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 43,
+          "geometries": 40,
+          "textures": 27,
+          "mode": "walk",
+          "view": "first",
+          "preset": "high",
+          "weather": "fog",
+          "hour": 17,
+          "env": {
+            "hour": 17,
+            "weather": "fog",
+            "night": 0,
+            "wetness": 0.47,
+            "rain": 0.26,
+            "fogDensity": 5.248,
+            "exposure": 1.14,
+            "sunI": 1.12,
+            "shadowI": 0.21
+          }
+        },
+        "night_clear": {
+          "frames": 5,
+          "avgFrameMs": 448.04,
+          "p50Ms": 20.4,
+          "p95Ms": 1491.9,
+          "p99Ms": 1491.9,
+          "fps": 2.2,
+          "drawCalls": 44,
+          "tris": 146775,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 44,
+          "geometries": 42,
+          "textures": 28,
+          "mode": "walk",
+          "view": "third",
+          "preset": "high",
+          "weather": "clear",
+          "hour": 22,
+          "env": {
+            "hour": 22,
+            "weather": "clear",
+            "night": 1,
+            "wetness": 0.08,
+            "rain": 0.03,
+            "fogDensity": 3.214,
+            "exposure": 1.25,
+            "sunI": 0.44,
+            "shadowI": 0.29
+          }
+        },
+        "night_low": {
+          "frames": 4,
+          "avgFrameMs": 709.45,
+          "p50Ms": 822.3,
+          "p95Ms": 1998.1,
+          "p99Ms": 1998.1,
+          "fps": 1.4,
+          "drawCalls": 27,
+          "tris": 117619,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 40,
+          "geometries": 42,
+          "textures": 14,
+          "mode": "walk",
+          "view": "third",
+          "preset": "low",
+          "weather": "clear",
+          "hour": 22
+        },
+        "pool_high": {
+          "frames": 2,
+          "avgFrameMs": 1070.5,
+          "p50Ms": 1624,
+          "p95Ms": 1624,
+          "p99Ms": 1624,
+          "fps": 0.9,
+          "drawCalls": 42,
+          "tris": 146677,
+          "heapMB": 92.9,
+          "dpr": 1,
+          "programs": 48,
+          "geometries": 43,
+          "textures": 28,
+          "mode": "walk",
+          "view": "first",
+          "preset": "high",
+          "weather": "clear",
+          "hour": 17
+        }
+      },
+      "shots": [
+        "t5-overview.png",
+        "t5-walk.png",
+        "t5-q-low.png",
+        "t5-q-high.png",
+        "t5-q-ultra.png",
+        "t5-rain.png",
+        "t5-fog.png",
+        "t5-night-third.png",
+        "t5-night-low.png",
+        "t5-dawn.png",
+        "t5-noon.png",
+        "t5-pool-high.png",
+        "t5-pool-low.png",
+        "t5-pool-night-rain.png"
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "error": null,
-      "overview": {
-        "area": "damascus",
-        "running": false,
-        "mode": "orbit",
-        "view": "first",
+      "build": {
         "loadMs": 8.4,
-        "parseMs": 0.6,
-        "buildMs": 267.7,
-        "terrainBuildMs": 11.1,
-        "bytes": 121129,
+        "buildMs": 179.7,
+        "terrainBuildMs": 8.6,
         "buildings": 406,
         "roads": 101,
         "chunks": 18,
-        "chunkTris": [
-          24159,
-          32818,
-          39702,
-          8305,
-          22614,
-          2970,
-          36230,
-          1603,
-          264,
-          4133,
-          1022,
-          496,
-          1026,
-          1034,
-          252,
-          1526,
-          50,
-          28
-        ],
-        "chunkTrisFar": [
-          3325,
-          5358,
-          5572,
-          1135,
-          2982,
-          314,
-          4966,
-          319,
-          132,
-          581,
-          230,
-          94,
-          502,
-          342,
-          252,
-          300,
-          50,
-          28
-        ],
-        "lod": {
-          "near": 2,
-          "far": 16
-        },
-        "drawCalls": 36,
-        "tris": 102990,
-        "fps": 1.3,
-        "frameMs": 46.48,
-        "heapMB": 124.9,
-        "bench": null,
         "details": {
           "buildings": 406,
           "windows": 16831,
@@ -89,183 +357,56 @@
           "antennas": 106,
           "stalls": 69
         },
-        "player": null,
-        "dem": {
-          "min": 686,
-          "max": 702,
-          "n": 65
+        "cast": {
+          "zombies": 24,
+          "cars": 6,
+          "grass": 714,
+          "rocks": 160
         },
         "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
+          "preset": "high",
+          "label": "High",
+          "layers": {
+            "noise": "procedural fbm 2 oct",
+            "normalMap": true,
+            "roughnessMap": true,
+            "aoMap": true,
+            "shadows": "PCFSoft 2048px, 110m near frustum",
+            "sss": true,
+            "fresnelRim": true,
+            "planarReflection": "Reflector 256px /3f",
+            "caustics": true,
+            "fog": "FogExp2 + height/noise local density",
+            "emissive": "UnrealBloom 0.5 + halos",
+            "tonemapping": "ACESFilmic",
+            "gtao": false
           },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 866.4,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
+          "summary": "High · bloom · shadow 2048 · refl 256 · noise 2oct"
         },
-        "pool": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
+        "env": {
+          "hour": 17,
+          "weather": "clear",
+          "night": 0,
+          "wetness": 0,
+          "rain": 0,
+          "fogDensity": 1.286,
+          "exposure": 1.07,
+          "sunI": 2.4,
+          "shadowI": 1
         }
       },
-      "running": {
-        "area": "damascus",
-        "running": true,
-        "mode": "orbit",
-        "view": "first",
-        "loadMs": 8.4,
-        "parseMs": 0.6,
-        "buildMs": 267.7,
-        "terrainBuildMs": 11.1,
-        "bytes": 121129,
-        "buildings": 406,
-        "roads": 101,
-        "chunks": 18,
-        "chunkTris": [
-          24159,
-          32818,
-          39702,
-          8305,
-          22614,
-          2970,
-          36230,
-          1603,
-          264,
-          4133,
-          1022,
-          496,
-          1026,
-          1034,
-          252,
-          1526,
-          50,
-          28
-        ],
-        "chunkTrisFar": [
-          3325,
-          5358,
-          5572,
-          1135,
-          2982,
-          314,
-          4966,
-          319,
-          132,
-          581,
-          230,
-          94,
-          502,
-          342,
-          252,
-          300,
-          50,
-          28
-        ],
-        "lod": {
-          "near": 2,
-          "far": 16
-        },
-        "drawCalls": 36,
-        "tris": 102990,
-        "fps": 1.5,
-        "frameMs": 60.99,
-        "heapMB": 124.9,
-        "bench": null,
-        "details": {
-          "buildings": 406,
-          "windows": 16831,
-          "doors": 2803,
-          "shops": 1397,
-          "balconies": 2164,
-          "awnings": 760,
-          "roofs": 399,
-          "hips": 7,
-          "stairs": 45,
-          "failed": 0,
-          "roads": 101,
-          "glow": 4331
-        },
-        "props": {
-          "lamps": 502,
-          "signs": 115,
-          "trees": 84,
-          "tanks": 194,
-          "dishes": 120,
-          "antennas": 106,
-          "stalls": 69
-        },
-        "player": null,
-        "dem": {
-          "min": 686,
-          "max": 702,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 866.4,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
-        }
-      },
-      "walkPerf": {
-        "frames": 4,
-        "avgFrameMs": 550.6,
-        "fps": 1.8,
-        "drawCalls": 21,
-        "tris": 134569,
-        "mode": "walk",
-        "view": "first"
-      },
+      "presets": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ],
+      "weathers": [
+        "clear",
+        "haze",
+        "fog",
+        "rain"
+      ],
       "moved": {
         "from": {
           "x": 152.4,
@@ -274,171 +415,108 @@
         },
         "to": {
           "x": 152.4,
-          "z": 122.5,
+          "z": 121.9,
           "yaw": -3.14
         }
       },
-      "third": {
-        "area": "damascus",
-        "running": false,
-        "mode": "walk",
-        "view": "third",
-        "loadMs": 8.4,
-        "parseMs": 0.6,
-        "buildMs": 267.7,
-        "terrainBuildMs": 11.1,
-        "bytes": 121129,
-        "buildings": 406,
-        "roads": 101,
-        "chunks": 18,
-        "chunkTris": [
-          24159,
-          32818,
-          39702,
-          8305,
-          22614,
-          2970,
-          36230,
-          1603,
-          264,
-          4133,
-          1022,
-          496,
-          1026,
-          1034,
-          252,
-          1526,
-          50,
-          28
+      "bench": {
+        "streaming": [
+          {
+            "radiusM": 160,
+            "chunks": 2,
+            "tris": 63861,
+            "estDrawCalls": 2
+          },
+          {
+            "radiusM": 320,
+            "chunks": 7,
+            "tris": 164080,
+            "estDrawCalls": 7
+          },
+          {
+            "radiusM": 640,
+            "chunks": 17,
+            "tris": 176706,
+            "estDrawCalls": 17
+          },
+          {
+            "radiusM": 99999,
+            "chunks": 18,
+            "tris": 178232,
+            "estDrawCalls": 18
+          }
         ],
-        "chunkTrisFar": [
-          3325,
-          5358,
-          5572,
-          1135,
-          2982,
-          314,
-          4966,
-          319,
-          132,
-          581,
-          230,
-          94,
-          502,
-          342,
-          252,
-          300,
-          50,
-          28
-        ],
+        "otherArea": {
+          "area": "aleppo",
+          "loadMs": 20.9,
+          "parseMs": 2.1,
+          "bytes": 206373,
+          "buildMs": 416.7,
+          "buildings": 1201,
+          "roads": 68,
+          "chunks": 18,
+          "trisNear": 234775,
+          "trisFar": 39475,
+          "failedBuildings": 0,
+          "details": {
+            "buildings": 1201,
+            "windows": 20196,
+            "doors": 4148,
+            "shops": 2451,
+            "balconies": 2547,
+            "awnings": 1295,
+            "roofs": 1037,
+            "hips": 164,
+            "stairs": 50,
+            "failed": 0,
+            "roads": 68,
+            "glow": 5320
+          }
+        },
         "lod": {
           "near": 3,
-          "far": 15
+          "far": 3,
+          "streamedOut": 4,
+          "frustumCulled": 8
         },
-        "drawCalls": 26,
-        "tris": 135407,
-        "fps": 0.6,
-        "frameMs": 85.99,
-        "heapMB": 124.9,
-        "bench": null,
-        "details": {
-          "buildings": 406,
-          "windows": 16831,
-          "doors": 2803,
-          "shops": 1397,
-          "balconies": 2164,
-          "awnings": 760,
-          "roofs": 399,
-          "hips": 7,
-          "stairs": 45,
-          "failed": 0,
-          "roads": 101,
-          "glow": 4331
-        },
-        "props": {
-          "lamps": 502,
-          "signs": 115,
-          "trees": 84,
-          "tanks": 194,
-          "dishes": 120,
-          "antennas": 106,
-          "stalls": 69
-        },
-        "player": {
-          "x": 152.4,
-          "z": 122.5,
-          "yaw": -3.14
-        },
-        "dem": {
-          "min": 686,
-          "max": 702,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
+        "totals": {
+          "chunks": 18,
+          "trisNear": 178232,
+          "trisFar": 26482,
+          "details": {
+            "buildings": 406,
+            "windows": 16831,
+            "doors": 2803,
+            "shops": 1397,
+            "balconies": 2164,
+            "awnings": 760,
+            "roofs": 399,
+            "hips": 7,
+            "stairs": 45,
+            "failed": 0,
+            "roads": 101,
+            "glow": 4331
           },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 866.4,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
+          "props": {
+            "lamps": 502,
+            "signs": 115,
+            "trees": 84,
+            "tanks": 194,
+            "dishes": 120,
+            "antennas": 106,
+            "stalls": 69
           }
-        }
-      },
-      "pool": {
-        "info": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
-        },
-        "poolPerf": {
-          "frames": 2,
-          "avgFrameMs": 1323.25,
-          "fps": 0.8,
-          "drawCalls": 29,
-          "tris": 135491,
-          "mode": "walk",
-          "view": "third"
         }
       },
       "final": {
         "area": "damascus",
         "running": false,
-        "mode": "orbit",
-        "view": "third",
+        "mode": "walk",
+        "view": "first",
         "loadMs": 8.4,
-        "parseMs": 0.6,
-        "buildMs": 267.7,
-        "terrainBuildMs": 11.1,
+        "parseMs": 0.4,
+        "buildMs": 179.7,
+        "terrainBuildMs": 8.6,
         "bytes": 121129,
         "buildings": 406,
         "roads": 101,
@@ -485,13 +563,15 @@
         ],
         "lod": {
           "near": 3,
-          "far": 15
+          "far": 3,
+          "streamedOut": 4,
+          "frustumCulled": 8
         },
-        "drawCalls": 29,
-        "tris": 135491,
-        "fps": 0.5,
-        "frameMs": 84.8,
-        "heapMB": 124.9,
+        "drawCalls": 43,
+        "tris": 146677,
+        "fps": 0.3,
+        "frameMs": 70.92,
+        "heapMB": 92.9,
         "bench": {
           "streaming": [
             {
@@ -521,10 +601,10 @@
           ],
           "otherArea": {
             "area": "aleppo",
-            "loadMs": 19.7,
-            "parseMs": 1.7,
+            "loadMs": 20.9,
+            "parseMs": 2.1,
             "bytes": 206373,
-            "buildMs": 597.7,
+            "buildMs": 416.7,
             "buildings": 1201,
             "roads": 68,
             "chunks": 18,
@@ -545,6 +625,12 @@
               "roads": 68,
               "glow": 5320
             }
+          },
+          "lod": {
+            "near": 3,
+            "far": 3,
+            "streamedOut": 4,
+            "frustumCulled": 8
           },
           "totals": {
             "chunks": 18,
@@ -598,565 +684,6 @@
           "antennas": 106,
           "stalls": 69
         },
-        "player": null,
-        "dem": {
-          "min": 686,
-          "max": 702,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 866.4,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
-        }
-      },
-      "consoleErrors": [],
-      "pageErrors": []
-    },
-    "mobile": {
-      "error": null,
-      "overview": {
-        "area": "damascus",
-        "running": false,
-        "mode": "orbit",
-        "view": "first",
-        "loadMs": 8.9,
-        "parseMs": 0.5,
-        "buildMs": 295.8,
-        "terrainBuildMs": 19.6,
-        "bytes": 121129,
-        "buildings": 406,
-        "roads": 101,
-        "chunks": 18,
-        "chunkTris": [
-          24159,
-          32818,
-          39702,
-          8305,
-          22614,
-          2970,
-          36230,
-          1603,
-          264,
-          4133,
-          1022,
-          496,
-          1026,
-          1034,
-          252,
-          1526,
-          50,
-          28
-        ],
-        "chunkTrisFar": [
-          3325,
-          5358,
-          5572,
-          1135,
-          2982,
-          314,
-          4966,
-          319,
-          132,
-          581,
-          230,
-          94,
-          502,
-          342,
-          252,
-          300,
-          50,
-          28
-        ],
-        "lod": {
-          "near": 2,
-          "far": 16
-        },
-        "drawCalls": 26,
-        "tris": 100876,
-        "fps": 2.9,
-        "frameMs": 46.91,
-        "heapMB": 117.3,
-        "bench": null,
-        "details": {
-          "buildings": 406,
-          "windows": 16831,
-          "doors": 2803,
-          "shops": 1397,
-          "balconies": 2164,
-          "awnings": 760,
-          "roofs": 399,
-          "hips": 7,
-          "stairs": 45,
-          "failed": 0,
-          "roads": 101,
-          "glow": 4331
-        },
-        "props": {
-          "lamps": 502,
-          "signs": 115,
-          "trees": 84,
-          "tanks": 194,
-          "dishes": 120,
-          "antennas": 106,
-          "stalls": 69
-        },
-        "player": null,
-        "dem": {
-          "min": 686,
-          "max": 702,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 1024",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 454.9,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
-        }
-      },
-      "running": {
-        "area": "damascus",
-        "running": true,
-        "mode": "orbit",
-        "view": "first",
-        "loadMs": 8.9,
-        "parseMs": 0.5,
-        "buildMs": 295.8,
-        "terrainBuildMs": 19.6,
-        "bytes": 121129,
-        "buildings": 406,
-        "roads": 101,
-        "chunks": 18,
-        "chunkTris": [
-          24159,
-          32818,
-          39702,
-          8305,
-          22614,
-          2970,
-          36230,
-          1603,
-          264,
-          4133,
-          1022,
-          496,
-          1026,
-          1034,
-          252,
-          1526,
-          50,
-          28
-        ],
-        "chunkTrisFar": [
-          3325,
-          5358,
-          5572,
-          1135,
-          2982,
-          314,
-          4966,
-          319,
-          132,
-          581,
-          230,
-          94,
-          502,
-          342,
-          252,
-          300,
-          50,
-          28
-        ],
-        "lod": {
-          "near": 2,
-          "far": 16
-        },
-        "drawCalls": 26,
-        "tris": 100876,
-        "fps": 3.2,
-        "frameMs": 65.16,
-        "heapMB": 117.3,
-        "bench": null,
-        "details": {
-          "buildings": 406,
-          "windows": 16831,
-          "doors": 2803,
-          "shops": 1397,
-          "balconies": 2164,
-          "awnings": 760,
-          "roofs": 399,
-          "hips": 7,
-          "stairs": 45,
-          "failed": 0,
-          "roads": 101,
-          "glow": 4331
-        },
-        "props": {
-          "lamps": 502,
-          "signs": 115,
-          "trees": 84,
-          "tanks": 194,
-          "dishes": 120,
-          "antennas": 106,
-          "stalls": 69
-        },
-        "player": null,
-        "dem": {
-          "min": 686,
-          "max": 702,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 1024",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 454.9,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
-        }
-      },
-      "walkPerf": {
-        "frames": 7,
-        "avgFrameMs": 427.96,
-        "fps": 2.3,
-        "drawCalls": 19,
-        "tris": 110068,
-        "mode": "walk",
-        "view": "first"
-      },
-      "moved": {
-        "from": {
-          "x": 152.4,
-          "z": 123.1,
-          "yaw": -3.14
-        },
-        "to": {
-          "x": 152.4,
-          "z": 121.9,
-          "yaw": -3.14
-        }
-      },
-      "third": {
-        "area": "damascus",
-        "running": false,
-        "mode": "walk",
-        "view": "third",
-        "loadMs": 8.9,
-        "parseMs": 0.5,
-        "buildMs": 295.8,
-        "terrainBuildMs": 19.6,
-        "bytes": 121129,
-        "buildings": 406,
-        "roads": 101,
-        "chunks": 18,
-        "chunkTris": [
-          24159,
-          32818,
-          39702,
-          8305,
-          22614,
-          2970,
-          36230,
-          1603,
-          264,
-          4133,
-          1022,
-          496,
-          1026,
-          1034,
-          252,
-          1526,
-          50,
-          28
-        ],
-        "chunkTrisFar": [
-          3325,
-          5358,
-          5572,
-          1135,
-          2982,
-          314,
-          4966,
-          319,
-          132,
-          581,
-          230,
-          94,
-          502,
-          342,
-          252,
-          300,
-          50,
-          28
-        ],
-        "lod": {
-          "near": 3,
-          "far": 15
-        },
-        "drawCalls": 26,
-        "tris": 110978,
-        "fps": 0.5,
-        "frameMs": 85.96,
-        "heapMB": 117.3,
-        "bench": null,
-        "details": {
-          "buildings": 406,
-          "windows": 16831,
-          "doors": 2803,
-          "shops": 1397,
-          "balconies": 2164,
-          "awnings": 760,
-          "roofs": 399,
-          "hips": 7,
-          "stairs": 45,
-          "failed": 0,
-          "roads": 101,
-          "glow": 4331
-        },
-        "props": {
-          "lamps": 502,
-          "signs": 115,
-          "trees": 84,
-          "tanks": 194,
-          "dishes": 120,
-          "antennas": 106,
-          "stalls": 69
-        },
-        "player": {
-          "x": 152.4,
-          "z": 121.9,
-          "yaw": -3.14
-        },
-        "dem": {
-          "min": 686,
-          "max": 702,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 1024",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 454.9,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
-        }
-      },
-      "pool": {
-        "info": {
-          "x": 154.4,
-          "z": 116.4,
-          "y": 2.7,
-          "view": {
-            "x": 153.08,
-            "z": 106,
-            "yaw": -3.018
-          }
-        },
-        "poolPerf": {
-          "frames": 5,
-          "avgFrameMs": 501.56,
-          "fps": 2,
-          "drawCalls": 26,
-          "tris": 110738,
-          "mode": "walk",
-          "view": "third"
-        }
-      },
-      "final": {
-        "area": "damascus",
-        "running": false,
-        "mode": "walk",
-        "view": "third",
-        "loadMs": 8.9,
-        "parseMs": 0.5,
-        "buildMs": 295.8,
-        "terrainBuildMs": 19.6,
-        "bytes": 121129,
-        "buildings": 406,
-        "roads": 101,
-        "chunks": 18,
-        "chunkTris": [
-          24159,
-          32818,
-          39702,
-          8305,
-          22614,
-          2970,
-          36230,
-          1603,
-          264,
-          4133,
-          1022,
-          496,
-          1026,
-          1034,
-          252,
-          1526,
-          50,
-          28
-        ],
-        "chunkTrisFar": [
-          3325,
-          5358,
-          5572,
-          1135,
-          2982,
-          314,
-          4966,
-          319,
-          132,
-          581,
-          230,
-          94,
-          502,
-          342,
-          252,
-          300,
-          50,
-          28
-        ],
-        "lod": {
-          "near": 3,
-          "far": 15
-        },
-        "drawCalls": 26,
-        "tris": 110738,
-        "fps": 1.5,
-        "frameMs": 86.06,
-        "heapMB": 117.3,
-        "bench": null,
-        "details": {
-          "buildings": 406,
-          "windows": 16831,
-          "doors": 2803,
-          "shops": 1397,
-          "balconies": 2164,
-          "awnings": 760,
-          "roofs": 399,
-          "hips": 7,
-          "stairs": 45,
-          "failed": 0,
-          "roads": 101,
-          "glow": 4331
-        },
-        "props": {
-          "lamps": 502,
-          "signs": 115,
-          "trees": 84,
-          "tanks": 194,
-          "dishes": 120,
-          "antennas": 106,
-          "stalls": 69
-        },
         "player": {
           "x": 153.1,
           "z": 106,
@@ -1168,28 +695,24 @@
           "n": 65
         },
         "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 1024",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 4331,
-            "tris": 8662
+          "preset": "high",
+          "label": "High",
+          "layers": {
+            "noise": "procedural fbm 2 oct",
+            "normalMap": true,
+            "roughnessMap": true,
+            "aoMap": true,
+            "shadows": "PCFSoft 2048px, 110m near frustum",
+            "sss": true,
+            "fresnelRim": true,
+            "planarReflection": "Reflector 256px /3f",
+            "caustics": true,
+            "fog": "FogExp2 + height/noise local density",
+            "emissive": "UnrealBloom 0.5 + halos",
+            "tonemapping": "ACESFilmic",
+            "gtao": false
           },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 454.9,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 8662
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
+          "summary": "High · bloom · shadow 2048 · refl 256 · noise 2oct"
         },
         "pool": {
           "x": 154.4,
@@ -1200,569 +723,280 @@
             "z": 106,
             "yaw": -3.018
           }
+        },
+        "preset": "high",
+        "dpr": 1,
+        "env": {
+          "hour": 21.5,
+          "weather": "clear",
+          "night": 1,
+          "wetness": 0.73,
+          "rain": 0.73,
+          "fogDensity": 4.253,
+          "exposure": 1.32,
+          "sunI": 0.29,
+          "shadowI": 0.13
+        },
+        "cast": {
+          "zombies": 24,
+          "cars": 6,
+          "grass": 714,
+          "rocks": 160
+        },
+        "passes": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "mobile": {
+      "perf": {
+        "low": {
+          "frames": 12,
+          "avgFrameMs": 183.81,
+          "p50Ms": 163.1,
+          "p95Ms": 347.1,
+          "p99Ms": 347.1,
+          "fps": 5.4,
+          "drawCalls": 21,
+          "tris": 113974,
+          "heapMB": 124.9,
+          "dpr": 1,
+          "programs": 19,
+          "geometries": 26,
+          "textures": 12,
+          "mode": "walk",
+          "view": "first",
+          "preset": "low",
+          "weather": "clear",
+          "hour": 17
+        },
+        "medium": {
+          "frames": 12,
+          "avgFrameMs": 222.22,
+          "p50Ms": 193.4,
+          "p95Ms": 504.5,
+          "p99Ms": 504.5,
+          "fps": 4.5,
+          "drawCalls": 21,
+          "tris": 117878,
+          "heapMB": 124.9,
+          "dpr": 1.25,
+          "programs": 19,
+          "geometries": 26,
+          "textures": 12,
+          "mode": "walk",
+          "view": "first",
+          "preset": "medium",
+          "weather": "clear",
+          "hour": 17
+        },
+        "high": {
+          "frames": 4,
+          "avgFrameMs": 562.75,
+          "p50Ms": 604.2,
+          "p95Ms": 943.7,
+          "p99Ms": 943.7,
+          "fps": 1.8,
+          "drawCalls": 36,
+          "tris": 121946,
+          "heapMB": 124.9,
+          "dpr": 1.5,
+          "programs": 37,
+          "geometries": 27,
+          "textures": 25,
+          "mode": "walk",
+          "view": "first",
+          "preset": "high",
+          "weather": "clear",
+          "hour": 17
         }
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "error": null,
+      "presetOnMobile": "medium",
+      "final": {
+        "area": "damascus",
+        "running": false,
+        "mode": "walk",
+        "view": "first",
+        "loadMs": 18.6,
+        "parseMs": 0.3,
+        "buildMs": 137,
+        "terrainBuildMs": 6.9,
+        "bytes": 121129,
+        "buildings": 406,
+        "roads": 101,
+        "chunks": 18,
+        "chunkTris": [
+          24159,
+          32818,
+          39702,
+          8305,
+          22614,
+          2970,
+          36230,
+          1603,
+          264,
+          4133,
+          1022,
+          496,
+          1026,
+          1034,
+          252,
+          1526,
+          50,
+          28
+        ],
+        "chunkTrisFar": [
+          3325,
+          5358,
+          5572,
+          1135,
+          2982,
+          314,
+          4966,
+          319,
+          132,
+          581,
+          230,
+          94,
+          502,
+          342,
+          252,
+          300,
+          50,
+          28
+        ],
+        "lod": {
+          "near": 2,
+          "far": 1,
+          "streamedOut": 9,
+          "frustumCulled": 6
+        },
+        "drawCalls": 21,
+        "tris": 117878,
+        "fps": 3.6,
+        "frameMs": 87.62,
+        "heapMB": 124.9,
+        "bench": null,
+        "details": {
+          "buildings": 406,
+          "windows": 16831,
+          "doors": 2803,
+          "shops": 1397,
+          "balconies": 2164,
+          "awnings": 760,
+          "roofs": 399,
+          "hips": 7,
+          "stairs": 45,
+          "failed": 0,
+          "roads": 101,
+          "glow": 4331
+        },
+        "props": {
+          "lamps": 502,
+          "signs": 115,
+          "trees": 84,
+          "tanks": 194,
+          "dishes": 120,
+          "antennas": 106,
+          "stalls": 69
+        },
+        "player": {
+          "x": 152.4,
+          "z": 123.1,
+          "yaw": -3.14
+        },
+        "dem": {
+          "min": 686,
+          "max": 702,
+          "n": 65
+        },
+        "quality": {
+          "preset": "medium",
+          "label": "Medium",
+          "layers": {
+            "noise": "procedural fbm 2 oct",
+            "normalMap": true,
+            "roughnessMap": true,
+            "aoMap": true,
+            "shadows": "PCFSoft 1024px, 82m near frustum",
+            "sss": true,
+            "fresnelRim": true,
+            "planarReflection": "Reflector 128px /6f",
+            "caustics": true,
+            "fog": "FogExp2 + height/noise local density",
+            "emissive": "halo sprites (no post bloom)",
+            "tonemapping": "ACESFilmic",
+            "gtao": false
+          },
+          "summary": "Medium · halos · shadow 1024 · refl 128 · noise 2oct"
+        },
+        "pool": {
+          "x": 154.4,
+          "z": 116.4,
+          "y": 2.7,
+          "view": {
+            "x": 153.08,
+            "z": 106,
+            "yaw": -3.018
+          }
+        },
+        "preset": "medium",
+        "dpr": 1.25,
+        "env": {
+          "hour": 21.5,
+          "weather": "clear",
+          "night": 1,
+          "wetness": 0,
+          "rain": 0,
+          "fogDensity": 1.9,
+          "exposure": 1.23,
+          "sunI": 0.5,
+          "shadowI": 0.35
+        },
+        "cast": {
+          "zombies": 24,
+          "cars": 6,
+          "grass": 714,
+          "rocks": 160
+        },
+        "passes": 0
       },
       "consoleErrors": [],
       "pageErrors": []
     },
     "aleppo": {
       "error": null,
-      "overview": {
-        "area": "aleppo",
-        "running": false,
-        "mode": "orbit",
-        "view": "first",
-        "loadMs": 10.7,
-        "parseMs": 1.7,
-        "buildMs": 353.7,
-        "terrainBuildMs": 14.8,
-        "bytes": 206373,
-        "buildings": 1201,
-        "roads": 68,
-        "chunks": 18,
-        "chunkTris": [
-          20079,
-          27989,
-          42734,
-          14264,
-          30409,
-          24630,
-          1144,
-          950,
-          3286,
-          566,
-          1999,
-          19658,
-          19486,
-          894,
-          1405,
-          24728,
-          278,
-          276
-        ],
-        "chunkTrisFar": [
-          3065,
-          4287,
-          9352,
-          2476,
-          4709,
-          2896,
-          204,
-          152,
-          360,
-          90,
-          323,
-          3136,
-          2754,
-          114,
-          339,
-          5134,
-          34,
-          50
-        ],
-        "lod": {
-          "near": 2,
-          "far": 16
-        },
-        "drawCalls": 39,
-        "tris": 170397,
-        "fps": 0.8,
-        "frameMs": 57.77,
-        "heapMB": 159.3,
-        "bench": null,
-        "details": {
-          "buildings": 1201,
-          "windows": 20196,
-          "doors": 4148,
-          "shops": 2451,
-          "balconies": 2547,
-          "awnings": 1295,
-          "roofs": 1037,
-          "hips": 164,
-          "stairs": 50,
-          "failed": 0,
-          "roads": 68,
-          "glow": 5320
-        },
-        "props": {
-          "lamps": 619,
-          "signs": 120,
-          "trees": 101,
-          "tanks": 363,
-          "dishes": 191,
-          "antennas": 161,
-          "stalls": 16
-        },
-        "player": null,
-        "dem": {
-          "min": 381.3,
-          "max": 401.5,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 5320,
-            "tris": 10640
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 455.8,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 10640
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 5.5,
-          "z": 36.3,
-          "y": -1.2,
-          "view": {
-            "x": 11.52,
-            "z": 38.82,
-            "yaw": 1.171
-          }
-        }
-      },
-      "running": {
-        "area": "aleppo",
-        "running": true,
-        "mode": "orbit",
-        "view": "first",
-        "loadMs": 10.7,
-        "parseMs": 1.7,
-        "buildMs": 353.7,
-        "terrainBuildMs": 14.8,
-        "bytes": 206373,
-        "buildings": 1201,
-        "roads": 68,
-        "chunks": 18,
-        "chunkTris": [
-          20079,
-          27989,
-          42734,
-          14264,
-          30409,
-          24630,
-          1144,
-          950,
-          3286,
-          566,
-          1999,
-          19658,
-          19486,
-          894,
-          1405,
-          24728,
-          278,
-          276
-        ],
-        "chunkTrisFar": [
-          3065,
-          4287,
-          9352,
-          2476,
-          4709,
-          2896,
-          204,
-          152,
-          360,
-          90,
-          323,
-          3136,
-          2754,
-          114,
-          339,
-          5134,
-          34,
-          50
-        ],
-        "lod": {
-          "near": 2,
-          "far": 16
-        },
-        "drawCalls": 39,
-        "tris": 170397,
-        "fps": 2,
-        "frameMs": 62.55,
-        "heapMB": 159.3,
-        "bench": null,
-        "details": {
-          "buildings": 1201,
-          "windows": 20196,
-          "doors": 4148,
-          "shops": 2451,
-          "balconies": 2547,
-          "awnings": 1295,
-          "roofs": 1037,
-          "hips": 164,
-          "stairs": 50,
-          "failed": 0,
-          "roads": 68,
-          "glow": 5320
-        },
-        "props": {
-          "lamps": 619,
-          "signs": 120,
-          "trees": 101,
-          "tanks": 363,
-          "dishes": 191,
-          "antennas": 161,
-          "stalls": 16
-        },
-        "player": null,
-        "dem": {
-          "min": 381.3,
-          "max": 401.5,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 5320,
-            "tris": 10640
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 455.8,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 10640
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 5.5,
-          "z": 36.3,
-          "y": -1.2,
-          "view": {
-            "x": 11.52,
-            "z": 38.82,
-            "yaw": 1.171
-          }
-        }
-      },
-      "walkPerf": {
-        "frames": 5,
-        "avgFrameMs": 674.7,
+      "perf": {
+        "frames": 3,
+        "avgFrameMs": 669.97,
+        "p50Ms": 688.4,
+        "p95Ms": 698.8,
+        "p99Ms": 698.8,
         "fps": 1.5,
-        "drawCalls": 24,
-        "tris": 182586,
+        "drawCalls": 42,
+        "tris": 192278,
+        "heapMB": 168.8,
+        "dpr": 1,
+        "programs": 27,
+        "geometries": 40,
+        "textures": 27,
         "mode": "walk",
-        "view": "first"
+        "view": "first",
+        "preset": "high",
+        "weather": "clear",
+        "hour": 17
       },
-      "moved": {
-        "from": {
-          "x": 12.1,
-          "z": 33.9,
-          "yaw": 0.02
-        },
-        "to": {
-          "x": 12.1,
-          "z": 34.5,
-          "yaw": 0.02
-        }
-      },
-      "third": {
-        "area": "aleppo",
-        "running": false,
-        "mode": "walk",
-        "view": "third",
-        "loadMs": 10.7,
-        "parseMs": 1.7,
-        "buildMs": 353.7,
-        "terrainBuildMs": 14.8,
-        "bytes": 206373,
+      "stats": {
         "buildings": 1201,
         "roads": 68,
         "chunks": 18,
-        "chunkTris": [
-          20079,
-          27989,
-          42734,
-          14264,
-          30409,
-          24630,
-          1144,
-          950,
-          3286,
-          566,
-          1999,
-          19658,
-          19486,
-          894,
-          1405,
-          24728,
-          278,
-          276
-        ],
-        "chunkTrisFar": [
-          3065,
-          4287,
-          9352,
-          2476,
-          4709,
-          2896,
-          204,
-          152,
-          360,
-          90,
-          323,
-          3136,
-          2754,
-          114,
-          339,
-          5134,
-          34,
-          50
-        ],
         "lod": {
           "near": 3,
-          "far": 15
-        },
-        "drawCalls": 29,
-        "tris": 183424,
-        "fps": 1.3,
-        "frameMs": 84.64,
-        "heapMB": 159.3,
-        "bench": null,
-        "details": {
-          "buildings": 1201,
-          "windows": 20196,
-          "doors": 4148,
-          "shops": 2451,
-          "balconies": 2547,
-          "awnings": 1295,
-          "roofs": 1037,
-          "hips": 164,
-          "stairs": 50,
-          "failed": 0,
-          "roads": 68,
-          "glow": 5320
-        },
-        "props": {
-          "lamps": 619,
-          "signs": 120,
-          "trees": 101,
-          "tanks": 363,
-          "dishes": 191,
-          "antennas": 161,
-          "stalls": 16
-        },
-        "player": {
-          "x": 12.1,
-          "z": 34.5,
-          "yaw": 0.02
-        },
-        "dem": {
-          "min": 381.3,
-          "max": 401.5,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 5320,
-            "tris": 10640
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 455.8,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 10640
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 5.5,
-          "z": 36.3,
-          "y": -1.2,
-          "view": {
-            "x": 11.52,
-            "z": 38.82,
-            "yaw": 1.171
-          }
-        }
-      },
-      "pool": {
-        "info": {
-          "x": 5.5,
-          "z": 36.3,
-          "y": -1.2,
-          "view": {
-            "x": 11.52,
-            "z": 38.82,
-            "yaw": 1.171
-          }
-        },
-        "poolPerf": {
-          "frames": 4,
-          "avgFrameMs": 575.7,
-          "fps": 1.7,
-          "drawCalls": 37,
-          "tris": 190978,
-          "mode": "walk",
-          "view": "third"
-        }
-      },
-      "final": {
-        "area": "aleppo",
-        "running": false,
-        "mode": "walk",
-        "view": "third",
-        "loadMs": 10.7,
-        "parseMs": 1.7,
-        "buildMs": 353.7,
-        "terrainBuildMs": 14.8,
-        "bytes": 206373,
-        "buildings": 1201,
-        "roads": 68,
-        "chunks": 18,
-        "chunkTris": [
-          20079,
-          27989,
-          42734,
-          14264,
-          30409,
-          24630,
-          1144,
-          950,
-          3286,
-          566,
-          1999,
-          19658,
-          19486,
-          894,
-          1405,
-          24728,
-          278,
-          276
-        ],
-        "chunkTrisFar": [
-          3065,
-          4287,
-          9352,
-          2476,
-          4709,
-          2896,
-          204,
-          152,
-          360,
-          90,
-          323,
-          3136,
-          2754,
-          114,
-          339,
-          5134,
-          34,
-          50
-        ],
-        "lod": {
-          "near": 3,
-          "far": 15
-        },
-        "drawCalls": 37,
-        "tris": 190978,
-        "fps": 1.1,
-        "frameMs": 85.73,
-        "heapMB": 159.3,
-        "bench": null,
-        "details": {
-          "buildings": 1201,
-          "windows": 20196,
-          "doors": 4148,
-          "shops": 2451,
-          "balconies": 2547,
-          "awnings": 1295,
-          "roofs": 1037,
-          "hips": 164,
-          "stairs": 50,
-          "failed": 0,
-          "roads": 68,
-          "glow": 5320
-        },
-        "props": {
-          "lamps": 619,
-          "signs": 120,
-          "trees": 101,
-          "tanks": 363,
-          "dishes": 191,
-          "antennas": 161,
-          "stalls": 16
-        },
-        "player": {
-          "x": 11.5,
-          "z": 38.8,
-          "yaw": 1.17
-        },
-        "dem": {
-          "min": 381.3,
-          "max": 401.5,
-          "n": 65
-        },
-        "quality": {
-          "layers": 12,
-          "noise": true,
-          "normalMap": true,
-          "roughnessMap": true,
-          "aoMap": true,
-          "shadows": "PCFSoft 2048",
-          "rim": true,
-          "sss": true,
-          "planarReflection": true,
-          "caustics": true,
-          "fog": "FogExp2 0.00115",
-          "emissive": {
-            "quads": 5320,
-            "tris": 10640
-          },
-          "tonemapping": "ACESFilmic 1.08",
-          "pbrBuildMs": 455.8,
-          "water": "basin+planar reflector 256 + caustics + lantern",
-          "tris": {
-            "glow": 10640
-          },
-          "summary": "PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES"
-        },
-        "pool": {
-          "x": 5.5,
-          "z": 36.3,
-          "y": -1.2,
-          "view": {
-            "x": 11.52,
-            "z": 38.82,
-            "yaw": 1.171
-          }
+          "far": 7,
+          "streamedOut": 0,
+          "frustumCulled": 8
         }
       },
       "consoleErrors": [],
