@@ -1,16 +1,16 @@
 {
-  "ranAt": "2027-01-02T03:54:28.214Z",
+  "ranAt": "2027-01-02T04:02:14.714Z",
   "apps": {
     "t1": {
       "error": null,
       "running": {
         "running": true,
         "chars": 1,
-        "frames": 33,
-        "simSeconds": 1.52,
-        "wallFps": 21.8,
-        "updateMsPerFrame": 1.57,
-        "msPerCharFrame": 1.5697,
+        "frames": 39,
+        "simSeconds": 1.5,
+        "wallFps": 25.7,
+        "updateMsPerFrame": 1.044,
+        "msPerCharFrame": 1.0436,
         "warnings": []
       },
       "stopped": {
@@ -19,40 +19,40 @@
         "frames": 20,
         "simSeconds": 0.33,
         "wallFps": 0,
-        "updateMsPerFrame": 2.25,
-        "msPerCharFrame": 2.25,
+        "updateMsPerFrame": 2.51,
+        "msPerCharFrame": 2.51,
         "warnings": [
-          "Left knee bent 20.77° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
-          "Right knee bent 23.04° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
-          "The right leg is at 27.10° from the vertical: the model must have the Y axis up and be standing in its rest pose.",
-          "The right leg is at 27.10° from the vertical: the model must have the Y axis up and be standing in its rest pose.",
-          "The right leg is at 27.10° from the vertical: the model must have the Y axis up and be standing in its rest pose."
+          "Left knee bent 30.27° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
+          "Left knee bent 29.54° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
+          "The toes of the right foot are not at ground level (0.10 m): in the rest pose the feet must be flat.",
+          "Left knee bent 29.54° in the rest pose: the leg length and the standing height are measured in that pose; export the model standing, with straight legs (T-pose or A-pose).",
+          "The toes of the right foot are not at ground level (0.10 m): in the rest pose the feet must be flat."
         ]
       },
       "bench": [
         {
           "chars": 1,
-          "msPerCharFrame": 0.38,
-          "updateMsPerFrame": 0.38,
-          "wallFps": 59
+          "msPerCharFrame": 0.3,
+          "updateMsPerFrame": 0.3,
+          "wallFps": 58.3
         },
         {
           "chars": 4,
-          "msPerCharFrame": 0.2512,
-          "updateMsPerFrame": 1.005,
-          "wallFps": 60.7
+          "msPerCharFrame": 0.1813,
+          "updateMsPerFrame": 0.725,
+          "wallFps": 61.2
         },
         {
           "chars": 10,
-          "msPerCharFrame": 0.1725,
-          "updateMsPerFrame": 1.725,
-          "wallFps": 61.5
+          "msPerCharFrame": 0.154,
+          "updateMsPerFrame": 1.54,
+          "wallFps": 61.4
         },
         {
           "chars": 20,
-          "msPerCharFrame": 0.1125,
-          "updateMsPerFrame": 2.25,
-          "wallFps": 61.2
+          "msPerCharFrame": 0.1255,
+          "updateMsPerFrame": 2.51,
+          "wallFps": 60.6
         }
       ],
       "consoleErrors": [],
@@ -61,29 +61,29 @@
     "t2": {
       "error": null,
       "running": {
-        "terrainMs": 24.9,
+        "terrainMs": 26.7,
         "grid": 24,
         "seed": 20270101,
         "wfcOk": true,
-        "wfcMs": 2.7,
-        "buildMs": 2.9,
+        "wfcMs": 3.4,
+        "buildMs": 3.4,
         "counts": {
           "house": 63,
           "park": 42,
           "grass": 103,
           "roads": 368
         },
-        "fps": 9.2,
+        "fps": 10,
         "running": true,
-        "frames": 11
+        "frames": 12
       },
       "stopped": {
-        "terrainMs": 24.9,
+        "terrainMs": 26.7,
         "grid": 24,
         "seed": 20270101,
         "wfcOk": true,
-        "wfcMs": 2.7,
-        "buildMs": 2.9,
+        "wfcMs": 3.4,
+        "buildMs": 3.4,
         "counts": {
           "house": 63,
           "park": 42,
@@ -92,19 +92,19 @@
         },
         "fps": 0,
         "running": false,
-        "frames": 19
+        "frames": 20
       },
       "bench": {
         "g24": [
           {
             "seed": 1,
             "ok": true,
-            "ms": 5.5
+            "ms": 7.1
           },
           {
             "seed": 2,
             "ok": true,
-            "ms": 3.7
+            "ms": 4.9
           },
           {
             "seed": 3,
@@ -114,44 +114,44 @@
           {
             "seed": 4,
             "ok": true,
-            "ms": 2
+            "ms": 1.9
           },
           {
             "seed": 5,
             "ok": true,
-            "ms": 3.2
+            "ms": 5.4
           },
           {
             "seed": 6,
             "ok": true,
-            "ms": 3.5
+            "ms": 1.7
           },
           {
             "seed": 7,
             "ok": true,
-            "ms": 2.3
+            "ms": 2.1
           },
           {
             "seed": 8,
             "ok": true,
-            "ms": 3.3
+            "ms": 1.8
           }
         ],
         "g48": [
           {
             "seed": 1,
             "ok": true,
-            "ms": 10.9
+            "ms": 7.9
           },
           {
             "seed": 2,
             "ok": true,
-            "ms": 6.5
+            "ms": 7.7
           },
           {
             "seed": 3,
             "ok": true,
-            "ms": 13
+            "ms": 7.9
           }
         ]
       },
@@ -167,9 +167,9 @@
         "label": "JSON/balance/KneeObserve",
         "duration": 5.38,
         "rows": 324,
-        "frames": 3,
-        "updateMsPerFrame": 0.633,
-        "fps": 1.2,
+        "frames": 4,
+        "updateMsPerFrame": 0.45,
+        "fps": 1.9,
         "joints": 51
       },
       "stopped": {
@@ -179,8 +179,8 @@
         "label": "JSON/balance/LowTurn",
         "duration": 7.03,
         "rows": 423,
-        "frames": 155,
-        "updateMsPerFrame": 0.13,
+        "frames": 153,
+        "updateMsPerFrame": 0.097,
         "fps": 0,
         "joints": 51
       },
@@ -190,7 +190,7 @@
         "bad": 0,
         "avgFrames": 362.1,
         "avgDuration": 6,
-        "totalMs": 5334,
+        "totalMs": 5081,
         "totalMB": 133.8,
         "bvhFiles": 200,
         "errors": []
