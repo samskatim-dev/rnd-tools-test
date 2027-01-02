@@ -9,9 +9,9 @@ export function makeLightU() {
   return {
     uSunDir: { value: new THREE.Vector3(-0.6, 0.47, 0.65).normalize() },
     uRimColor: { value: new THREE.Color(1.0, 0.78, 0.5) },
-    uRimStrength: { value: 0.42 },
+    uRimStrength: { value: 0.28 },
     uSSSColor: { value: new THREE.Color(1.0, 0.6, 0.3) },
-    uSSS: { value: 0.2 },
+    uSSS: { value: 0.1 },
   };
 }
 
@@ -54,7 +54,7 @@ export function enhanceMaterial(mat, Q) {
         float pallyN1 = pallyNoise(vWPos * 0.45);
         float pallyN2 = pallyNoise(vWPos * 1.9 + 17.0);
         float pallyGrain = pallyN1 * 0.62 + pallyN2 * 0.38;
-        diffuseColor.rgb *= 0.88 + 0.24 * pallyGrain;`)
+        diffuseColor.rgb *= 0.84 + 0.22 * pallyGrain;`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         roughnessFactor = clamp(roughnessFactor * (0.86 + 0.28 * pallyN2), 0.04, 1.0);`)
       .replace('#include <opaque_fragment>', `
@@ -146,13 +146,19 @@ export function buildPool(scene, built, deps) {
   pl.position.set(spot.x, y0 + 1.95, spot.z);
   scene.add(pl);
 
-  // a safe viewpoint for the pool screenshot / quick look
+  // a clear viewpoint for the pool screenshot / quick look: open ground and a clear line of sight
   let view = null;
-  for (let r = 5.4; r <= 8.4 && !view; r += 0.8) {
-    for (let a = 0; a < 16 && !view; a++) {
-      const ang = (a / 16) * Math.PI * 2 + 0.4;
+  for (let r = 6.5; r <= 11.5 && !view; r += 1) {
+    for (let a = 0; a < 24 && !view; a++) {
+      const ang = (a / 24) * Math.PI * 2 + 0.4;
       const vx = spot.x + Math.cos(ang) * r, vz = spot.z + Math.sin(ang) * r;
-      if (collide(vx, vz, 0.7)) continue;
+      if (vx < bounds.minX + 6 || vx > bounds.maxX - 6 || vz < bounds.minZ + 6 || vz > bounds.maxZ - 6) continue;
+      if (collide(vx, vz, 2.2)) continue;
+      let clear = true;
+      for (let t = 0.15; t < 0.95 && clear; t += 0.1) {
+        if (collide(vx + (spot.x - vx) * t, vz + (spot.z - vz) * t, 0.45)) clear = false;
+      }
+      if (!clear) continue;
       const yaw = Math.atan2(-(spot.x - vx), -(spot.z - vz));
       view = { x: +vx.toFixed(2), z: +vz.toFixed(2), yaw: +yaw.toFixed(3) };
     }
