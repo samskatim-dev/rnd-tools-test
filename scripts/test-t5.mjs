@@ -1,5 +1,5 @@
 // Focused headless run for T5 (Damascus visual stage): desktop + mobile, orbit + walk + third person + perf.
-// Writes shots/report-t5.json and screenshots t5-<area>-{overview,run,walk,third}.png and t5-mobile-*.png.
+// Writes shots/report-t5.json and screenshots t5-<area>-{overview,run,walk,third,pool}.png and t5-mobile-*.png.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -53,6 +53,7 @@ async function runT5(context, tag, area, opts = {}) {
   const running = await page.evaluate(() => window.__app.stats());
   await shot(page, tag + '-run.png');
   await page.evaluate(() => window.__app.stop());
+  // walk mode, first person
   await page.evaluate(() => window.__app.walk(true));
   await page.waitForTimeout(900);
   await shot(page, tag + '-walk.png');
@@ -69,13 +70,21 @@ async function runT5(context, tag, area, opts = {}) {
   await page.waitForTimeout(900);
   await shot(page, tag + '-third.png');
   const third = await page.evaluate(() => window.__app.stats());
+  let pool = null;
+  const hasPool = await page.evaluate(() => !!(window.__app.stats().pool && window.__app.viewPool && window.__app.viewPool()));
+  if (hasPool) {
+    await page.waitForTimeout(1200);
+    await shot(page, tag + '-pool.png');
+    const poolPerf = await page.evaluate(() => window.__app.measure(2000));
+    pool = { info: await page.evaluate(() => window.__app.stats().pool), poolPerf };
+  }
   if (!opts.skipBench) {
     await page.evaluate(() => window.__app.walk(false));
     try { await page.evaluate(() => window.__app.bench()); } catch (e) {}
   }
-  const final = await page.evaluate(() => window.__app.stats());
+  const full = await page.evaluate(() => ({ stats: window.__app.stats(), bench: window.__app.bench ? (window.__app.stats().bench || null) : null }));
   await page.close();
-  return { error, overview, running, walkPerf, moved, third, final, ...bag };
+  return { error, overview, running, walkPerf, moved, third, pool, final: full.stats, ...bag };
 }
 
 try {

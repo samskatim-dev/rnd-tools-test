@@ -3,7 +3,9 @@
 // The OSM/DEM data pipeline (public/t5/*.json) and the 220 m chunk system are unchanged.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { T, tileRect, makeAtlas, makeGroundTexture } from './atlas.js';
+import { T, tileRect, makeGroundTexture } from './atlas.js';
+import { makePBRAtlas, makeHaloTexture } from './pbr.js';
+import { makeLightU, enhanceMaterial, buildPool } from './quality.js';
 
 const hud = document.getElementById('hud');
 const app = (window.__app = { ready: false, error: null, running: false });
@@ -27,6 +29,8 @@ const S = {
   bytes: 0, frames: 0, wallStart: 0, fps: 0, frameMs: 16, lastT: 0,
   bench: null, stats: null, footprints: null, grid: null, hAt: null, spawn: null,
   propMeshes: [], char: null, lodAt: 0, hudAt: 0, props: null,
+  pool: null, poolView: null, causticTex: null, glowMesh: null, haloTex: null, glowMat: null,
+  sun: null, quality: null, forceShadow: false, lightU: null,
 };
 
 const PL = { on: false, view: 'first', x: 0, z: 0, yaw: 0, pitch: 0, keys: Object.create(null), joyX: 0, joyY: 0, forcedX: 0, forcedZ: 0, bob: 0, moving: false };
@@ -52,6 +56,8 @@ app.stats = () => ({
   props: S.props ? Object.fromEntries(Object.entries(S.props).map(([k, v]) => [k, v.length])) : null,
   player: PL.on ? { x: +PL.x.toFixed(1), z: +PL.z.toFixed(1), yaw: +PL.yaw.toFixed(2) } : null,
   dem: S.dem ? { min: S.dem.min, max: S.dem.max, n: S.dem.n } : null,
+  quality: S.quality || null,
+  pool: S.pool ? { x: +S.pool.x.toFixed(1), z: +S.pool.z.toFixed(1), y: +S.pool.y.toFixed(1), view: S.poolView } : null,
 });
 
 function hudText() {
@@ -62,7 +68,8 @@ function hudText() {
     `load ${s.loadMs} | build ${s.buildMs} ms | buildings ${s.buildings} roads ${s.roads} chunks ${s.chunks}\n` +
     `windows ${d.windows || 0} doors ${d.doors || 0} shops ${d.shops || 0} balconies ${d.balconies || 0} awnings ${d.awnings || 0}\n` +
     `LOD near ${s.lod.near} / far ${s.lod.far} | draws ${s.drawCalls} | tris ${s.tris}\n` +
-    `fps ${s.fps} | frame ${s.frameMs} ms | heap ${s.heapMB} MB`
+    `fps ${s.fps} | frame ${s.frameMs} ms | heap ${s.heapMB} MB` +
+    (s.quality ? `\nQ ${s.quality.summary}` : '')
   );
 }
 
@@ -173,6 +180,7 @@ class MB {
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2));
+    g.setAttribute('uv1', new THREE.Float32BufferAttribute(this.u.slice(), 2));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
     g.setIndex(this.i);
     g.computeBoundingSphere();
@@ -198,6 +206,17 @@ function addDecal(mb, mx, mz, tx, tz, nx, nz, y, w, h, tile, col) {
     [mx + tx * w / 2 + ox, y + h, mz + tz * w / 2 + oz],
     [mx - tx * w / 2 + ox, y + h, mz - tz * w / 2 + oz],
   ], [nx, 0, nz], uvS(tile), col);
+}
+
+function addGlowQuad(mb, mx, mz, tx, tz, nx, nz, y, w, h, uvRect, col) {
+  const ox = nx * 0.055, oz = nz * 0.055;
+  const [u0, v0, u1, v1] = uvRect;
+  mb.quad([
+    [mx - tx * w / 2 + ox, y, mz - tz * w / 2 + oz],
+    [mx + tx * w / 2 + ox, y, mz + tz * w / 2 + oz],
+    [mx + tx * w / 2 + ox, y + h, mz + tz * w / 2 + oz],
+    [mx - tx * w / 2 + ox, y + h, mz - tz * w / 2 + oz],
+  ], [nx, 0, nz], [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], col);
 }
 
 function addBalcony(mb, mx, mz, tx, tz, nx, nz, yBase, bayW) {
@@ -238,7 +257,8 @@ function buildArea(data, scene, ctxOverride) {
 
   const chunkData = new Map();
   const getC = (key) => { if (!chunkData.has(key)) chunkData.set(key, { near: new MB(), far: new MB(), b: 0, r: 0 }); return chunkData.get(key); };
-  const stats = { buildings: 0, windows: 0, doors: 0, shops: 0, balconies: 0, awnings: 0, roofs: 0, hips: 0, stairs: 0, failed: 0, roads: 0 };
+  const stats = { buildings: 0, windows: 0, doors: 0, shops: 0, balconies: 0, awnings: 0, roofs: 0, hips: 0, stairs: 0, failed: 0, roads: 0, glow: 0 };
+  const glowMB = new MB();
   const props = { lamps: [], signs: [], trees: [], tanks: [], dishes: [], antennas: [], stalls: [] };
   const footprints = [];
   const grid = new Map();
@@ -313,6 +333,7 @@ function buildArea(data, scene, ctxOverride) {
       c.b++;
       const near = c.near, far = c.far;
       const nb = pts.length;
+      // footprint + collision grid
       const fi = footprints.length;
       footprints.push(pts);
       let fminX = 1e9, fmaxX = -1e9, fminZ = 1e9, fmaxZ = -1e9;
@@ -323,6 +344,7 @@ function buildArea(data, scene, ctxOverride) {
           if (!grid.has(k)) grid.set(k, []);
           grid.get(k).push(fi);
         }
+      // optional hip roof for small rectangular houses
       let rect4 = false;
       if (pts.length === 4 && !big && old && hData <= 10.5) {
         let ok = true;
@@ -336,6 +358,7 @@ function buildArea(data, scene, ctxOverride) {
       }
       if (rect4) hip = true;
 
+      // shared roof triangle list
       let roofTris = null;
       try {
         roofTris = THREE.ShapeUtils.triangulateShape(pts.map((p) => new THREE.Vector2(p[0], p[1])), []);
@@ -352,12 +375,14 @@ function buildArea(data, scene, ctxOverride) {
         if (L < 0.35) continue;
         dx /= L; dz /= L;
         const nx = dz, nz = -dx;
+        // far LOD: one wall quad per edge
         const nF = Math.max(1, Math.round(L / 6.5));
         for (let q = 0; q < nF; q++) {
           const fa = (q * L) / nF, fb = ((q + 1) * L) / nF;
           const ax0 = A[0] + dx * fa, az0 = A[1] + dz * fa, bx0 = A[0] + dx * fb, bz0 = A[1] + dz * fb;
           far.quad([[ax0, baseY, az0], [bx0, baseY, bz0], [bx0, tY, bz0], [ax0, tY, az0]], [nx, 0, nz], uvs(wallTile, rnd() < 0.5, rnd() < 0.5), wallCol);
         }
+        // plinth
         near.quad([[A[0] + nx * 0.04, baseY, A[1] + nz * 0.04], [B[0] + nx * 0.04, baseY, B[1] + nz * 0.04],
           [B[0] + nx * 0.04, baseY + 0.6, B[1] + nz * 0.04], [A[0] + nx * 0.04, baseY + 0.6, A[1] + nz * 0.04]], [nx, 0, nz], uvs(T.STONE, rnd() < 0.5), plinthCol);
         const nB = Math.max(1, Math.round(L / 3.3));
@@ -377,7 +402,15 @@ function buildArea(data, scene, ctxOverride) {
               const sw = Math.min(bayW * 0.74, 2.9), sh = Math.min(fh - 0.8, 2.5);
               addDecal(near, mx, mz, dx, dz, nx, nz, y0 + 0.05, sw, sh, T.SHUTTER, shopTint(rnd()));
               stats.shops++;
-              if (rnd() < 0.6) addDecal(near, mx, mz, dx, dz, nx, nz, y1 - 0.66, Math.min(bayW * 0.86, 3.0), 0.5, T.SHUTTER, signCol(rnd()));
+              if (rnd() < 0.6) {
+                const sc = signCol(rnd());
+                const sw2 = Math.min(bayW * 0.86, 3.0);
+                addDecal(near, mx, mz, dx, dz, nx, nz, y1 - 0.66, sw2, 0.5, T.SHUTTER, sc);
+                if (h2(mx * 2.3 + 1.1, mz * 0.9 + 4.4) < 0.55) {
+                  addGlowQuad(glowMB, mx, mz, dx, dz, nx, nz, y1 - 0.66, sw2, 0.5, [0.5, 0, 1, 1], [sc[0] * 1.45 + 0.18, sc[1] * 1.45 + 0.18, sc[2] * 1.45 + 0.18]);
+                  stats.glow++;
+                }
+              }
               if (rnd() < 0.55 && bayW >= 2.1) {
                 const aw = Math.min(bayW * 0.98, 3.2), ad = 1.05, drop = 0.35, yy = y1 - 0.6;
                 near.quad([
@@ -399,6 +432,11 @@ function buildArea(data, scene, ctxOverride) {
               const ww = Math.min(bayW * 0.46, 1.2), wh = arch ? Math.min(1.95, fh - 0.6) : Math.min(1.5, fh - 0.8);
               addDecal(near, mx, mz, dx, dz, nx, nz, y0 + (fh - wh) * 0.55, ww, wh, arch ? T.WIN_ARCH : T.WIN, [1, 1, 1]);
               stats.windows++;
+              if (!arch && h2(mx * 1.7 + 3.1, mz * 1.3 + 7.9) < 0.26) {
+                const warm = 0.82 + 0.4 * h2(mz * 2.1, mx * 1.9);
+                addGlowQuad(glowMB, mx, mz, dx, dz, nx, nz, y0 + (fh - wh) * 0.55, ww, wh, [0, 0, 0.5, 1], [1.55 * warm, 1.06 * warm, 0.5 * warm]);
+                stats.glow++;
+              }
             }
           }
         }
@@ -424,6 +462,7 @@ function buildArea(data, scene, ctxOverride) {
         }
         stats.roofs++;
       }
+      // roof props
       const inner = () => {
         for (let t = 0; t < 6; t++) {
           const px = cx + (rnd() - 0.5) * 5, pz = cz + (rnd() - 0.5) * 5;
@@ -489,6 +528,7 @@ function buildArea(data, scene, ctxOverride) {
             }
           }
         }
+        // lamps / trees / stalls placement along segment
         if (L > 6) {
           const stepL = ped ? 42 : 30;
           const nL = Math.max(1, Math.floor(L / stepL));
@@ -497,6 +537,7 @@ function buildArea(data, scene, ctxOverride) {
             const px = a[0] + dx * L * tt, pz = a[1] + dz * L * tt;
             const side = ped ? (li % 2 ? 1 : -1) : 1;
             const off = ped ? 1.5 : half + 1.25;
+            // lamp on side
             const lx = px + nx * off * side, lz = pz + nz * off * side;
             const dirx = -nx * side, dirz = -nz * side;
             props.lamps.push({ x: lx, z: lz, y: hAt(lx, lz) + 0.12, rot: Math.atan2(-dirz, dirx) });
@@ -505,10 +546,12 @@ function buildArea(data, scene, ctxOverride) {
               props.lamps.push({ x: lx2, z: lz2, y: hAt(lx2, lz2) + 0.12, rot: Math.atan2(nz, -nx) });
             }
             if (h2(px, pz) < 0.3) props.signs.push({ x: lx, z: lz, y: hAt(lx, lz) + 0.12, rot: Math.atan2(-dirz, dirx), c: h2(pz, px) });
+            // trees
             if (!ped && h2(px + 7, pz) < 0.55) {
               const tx = px + nx * (half + 2.4), tz = pz + nz * (half + 2.4);
               if (!collide(tx, tz, 1.2)) props.trees.push({ x: tx, z: tz, y: hAt(tx, tz), rot: h2(tx, tz) * 6.28, s: 0.85 + h2(tz, tx) * 0.4 });
             }
+            // stalls on pedestrian lanes
             if (ped && h2(px + 3, pz) < 0.4) {
               const sx = px + nx * (1.6 * side), sz = pz + nz * (1.6 * side);
               if (!collide(sx, sz, 1.0)) props.stalls.push({ x: sx, z: sz, y: hAt(sx, sz) + 0.07, rot: Math.atan2(-dz, dx) + (side < 0 ? Math.PI : 0), c: h2(sx, sz) });
@@ -516,6 +559,7 @@ function buildArea(data, scene, ctxOverride) {
           }
         }
       }
+      // speed bumps (مطبات) + manhole covers (عيون) on asphalt roads
       if (!ped && totalL > 26) {
         const bumpAt = [0.38, 0.72];
         for (const bt of bumpAt) {
@@ -554,6 +598,7 @@ function buildArea(data, scene, ctxOverride) {
     } catch (err) {}
   }
 
+  // scattered trees in open ground
   for (let i = 0; i < 140 && props.trees.length < 260; i++) {
     const x = bounds.minX + 10 + h2(i * 3.1, 11.7) * (bounds.maxX - bounds.minX - 20);
     const z = bounds.minZ + 10 + h2(7.3, i * 2.9) * (bounds.maxZ - bounds.minZ - 20);
@@ -572,6 +617,7 @@ function buildArea(data, scene, ctxOverride) {
       if (c.near.tris > 0) {
         nearMesh = new THREE.Mesh(c.near.geo(), S.mat);
         nearMesh.name = 'n:' + key; nearMesh.matrixAutoUpdate = false; nearMesh.visible = false;
+        nearMesh.castShadow = true; nearMesh.receiveShadow = true;
         scene.add(nearMesh);
       }
     } catch (err) { stats.failed++; }
@@ -579,12 +625,14 @@ function buildArea(data, scene, ctxOverride) {
       if (c.far.tris > 0) {
         farMesh = new THREE.Mesh(c.far.geo(), S.mat);
         farMesh.name = 'f:' + key; farMesh.matrixAutoUpdate = false;
+        farMesh.castShadow = true; farMesh.receiveShadow = true;
         scene.add(farMesh);
       }
     } catch (err) {}
     chunks.push({ key, centerX: ccx, centerZ: ccz, nearMesh, farMesh, trisNear: Math.round(c.near.tris), trisFar: Math.round(c.far.tris), buildings: c.b, roads: c.r });
   }
 
+  // spawn point on a pedestrian/main road near the centre
   let spawn = null;
   for (const pass of [['tertiary', 'residential'], ['secondary', 'unclassified', 'service'], ['pedestrian'], null]) {
     let best = null, bd = Infinity;
@@ -617,9 +665,12 @@ function buildArea(data, scene, ctxOverride) {
     spawn.yaw = bestYaw;
   }
 
+  // detail counts
   const buildMs = performance.now() - t0;
+  const glowGeo = glowMB.tris ? glowMB.geo() : null;
   return {
-    ctx, bounds, chunks, buildMs, stats, props, footprints, grid, collide, hAt, spawn, mean,
+    ctx, bounds, chunks, buildMs, stats, props, footprints, grid, collide, hAt, spawn, mean, roadNear,
+    glowGeo, glowTris: Math.round(glowMB.tris),
     totalTrisNear: chunks.reduce((a, c) => a + c.trisNear, 0),
     totalTrisFar: chunks.reduce((a, c) => a + c.trisFar, 0),
   };
@@ -628,8 +679,10 @@ function buildArea(data, scene, ctxOverride) {
 // ---------------- instanced street props ----------------
 function makeInstanced(scene, geo, list, opts = {}) {
   if (!list.length) return null;
-  const mesh = new THREE.InstancedMesh(geo, S.mat, list.length);
+  const mesh = new THREE.InstancedMesh(geo, opts.mat || S.mat, list.length);
   mesh.frustumCulled = false;
+  const sh = opts.shadow !== false;
+  mesh.castShadow = sh; mesh.receiveShadow = sh;
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3();
   const col = new THREE.Color();
   for (let i = 0; i < list.length; i++) {
@@ -651,6 +704,7 @@ function makeInstanced(scene, geo, list, opts = {}) {
 
 function buildPropMeshes(scene, props) {
   const out = [];
+  // street lamp: pole + base + arm + head
   {
     const mb = new MB();
     const dc = [0.3, 0.32, 0.35];
@@ -658,20 +712,47 @@ function buildPropMeshes(scene, props) {
     mb.box(0, 3.3, 0, [1, 0], [0, 1], 0.13, 6.2, 0.13, T.STONE, dc);
     mb.box(0.55, 6.3, 0, [1, 0], [0, 1], 1.1, 0.1, 0.11, T.STONE, dc);
     mb.box(1.08, 6.2, 0, [1, 0], [0, 1], 0.5, 0.16, 0.28, T.STONE, [1.3, 1.25, 1.0]);
-    const mesh = makeInstanced(scene, mb.geo(), props.lamps); if (mesh) out.push(mesh);
+    const g = mb.geo();
+    const mesh = makeInstanced(scene, g, props.lamps); if (mesh) out.push(mesh);
   }
+  // glowing lamp heads (emissive look) + additive halo billboards
+  {
+    const mb = new MB();
+    mb.box(1.08, 6.2, 0, [1, 0], [0, 1], 0.48, 0.34, 0.38, T.STONE, [1, 1, 1]);
+    const gm = new THREE.MeshBasicMaterial({ color: 0xffd79c, fog: true });
+    const mesh = makeInstanced(scene, mb.geo(), props.lamps, { mat: gm, shadow: false });
+    if (mesh) out.push(mesh);
+  }
+  if (S.haloTex) {
+    const mb = new MB();
+    const uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (let k = 0; k < 2; k++) {
+      const a = k * Math.PI / 2;
+      const dx = Math.cos(a), dz = Math.sin(a);
+      const hw = 1.35, hh = 1.35, cx = 1.08, cy = 6.2;
+      mb.quad([[cx - dx * hw, cy - hh, -dz * hw], [cx + dx * hw, cy - hh, dz * hw], [cx + dx * hw, cy + hh, dz * hw], [cx - dx * hw, cy + hh, -dz * hw]], [dz, 0, -dx], uv, [1, 1, 1]);
+    }
+    const hm = new THREE.MeshBasicMaterial({ map: S.haloTex, color: 0xffc27a, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: true });
+    const mesh = makeInstanced(scene, mb.geo(), props.lamps, { mat: hm, shadow: false });
+    if (mesh) { mesh.renderOrder = 3; out.push(mesh); }
+  }
+  // sign plates on some lamps
   {
     const mb = new MB();
     mb.box(0, 2.6, 0, [1, 0], [0, 1], 0.95, 0.6, 0.06, T.SHUTTER, [1, 1, 1]);
+    const g = mb.geo();
     const list = props.signs.map((s) => ({ ...s, y: s.y + 0.0 }));
-    const mesh = makeInstanced(scene, mb.geo(), list, { color: (it) => [0.2 + it.c * 0.5, 0.42 + it.c * 0.2, 0.3 + (1 - it.c) * 0.3] });
+    const mesh = makeInstanced(scene, g, list, { color: (it) => [0.2 + it.c * 0.5, 0.42 + it.c * 0.2, 0.3 + (1 - it.c) * 0.3] });
     if (mesh) out.push(mesh);
   }
+  // tree trunks
   {
     const mb = new MB();
     mb.box(0, 1.3, 0, [1, 0], [0, 1], 0.3, 2.6, 0.3, T.STONE, [0.46, 0.33, 0.22]);
-    const mesh = makeInstanced(scene, mb.geo(), props.trees); if (mesh) out.push(mesh);
+    const g = mb.geo();
+    const mesh = makeInstanced(scene, g, props.trees); if (mesh) out.push(mesh);
   }
+  // tree crowns: 2 crossed quads
   {
     const mb = new MB();
     const uv = uvS(T.LEAF);
@@ -681,11 +762,13 @@ function buildPropMeshes(scene, props) {
       mb.quad([[-dx * 2.2, 1.9, -dz * 2.2], [dx * 2.2, 1.9, dz * 2.2], [dx * 2.2, 6.3, dz * 2.2], [-dx * 2.2, 6.3, -dz * 2.2]], [-dz, 0, dx], uv, [1, 1, 1]);
       mb.quad([[-dx * 2.2, 1.9, -dz * 2.2], [dx * 2.2, 1.9, dz * 2.2], [dx * 2.2, 6.3, dz * 2.2], [-dx * 2.2, 6.3, -dz * 2.2]], [dz, 0, -dx], uv, [1, 1, 1]);
     }
-    const mesh = makeInstanced(scene, mb.geo(), props.trees, {
+    const g = mb.geo();
+    const mesh = makeInstanced(scene, g, props.trees, {
       color: (it) => { const t = 0.82 + (it.s - 0.85) * 0.5; return [t, t * 1.04, t * 0.9]; },
     });
     if (mesh) out.push(mesh);
   }
+  // rooftop water tanks (octagonal prism + stand)
   {
     const mb = new MB();
     mb.box(0, 0.2, 0, [1, 0], [0, 1], 1.0, 0.4, 1.0, T.STONE, [0.35, 0.35, 0.37]);
@@ -698,25 +781,31 @@ function buildPropMeshes(scene, props) {
       mb.quad([[x0, y0, z0], [x1, y0, z1], [x1, y0 + hgt, z1], [x0, y0 + hgt, z0]], [nx, 0, nz], uv, [1, 1, 1]);
     }
     mb.quad([[-r, y0 + hgt, 0], [r, y0 + hgt, 0], [r * 0.7, y0 + hgt + 0.25, r * 0.5], [-r * 0.7, y0 + hgt + 0.25, r * 0.5]], [1, 0, 1], uvS(T.ROOF), [0.9, 0.9, 0.9]);
-    const mesh = makeInstanced(scene, mb.geo(), props.tanks, {
+    const g = mb.geo();
+    const mesh = makeInstanced(scene, g, props.tanks, {
       color: (it) => { const c = it.c; return c < 0.4 ? [1.15, 1.15, 1.18] : c < 0.75 ? [0.55, 0.68, 0.82] : [0.72, 0.72, 0.7]; },
     });
     if (mesh) out.push(mesh);
   }
+  // satellite dishes
   {
     const mb = new MB();
     mb.box(0, 0.35, 0, [1, 0], [0, 1], 0.08, 0.7, 0.08, T.STONE, [0.4, 0.4, 0.42]);
     mb.box(0, 0.95, 0, [1, 0], [0, 1], 0.75, 0.05, 0.75, T.STONE, [0.85, 0.85, 0.87]);
-    const mesh = makeInstanced(scene, mb.geo(), props.dishes, { tilt: 0 });
+    const g = mb.geo();
+    const mesh = makeInstanced(scene, g, props.dishes, { tilt: 0 });
     if (mesh) out.push(mesh);
   }
+  // rooftop antennas
   {
     const mb = new MB();
     const dc = [0.26, 0.27, 0.3];
     mb.box(0, 1.2, 0, [1, 0], [0, 1], 0.06, 2.4, 0.06, T.STONE, dc);
     for (const yy of [1.55, 1.85, 2.15]) mb.box(0, yy, 0, [1, 0], [0, 1], 1.05, 0.045, 0.045, T.STONE, dc);
-    const mesh = makeInstanced(scene, mb.geo(), props.antennas); if (mesh) out.push(mesh);
+    const g = mb.geo();
+    const mesh = makeInstanced(scene, g, props.antennas); if (mesh) out.push(mesh);
   }
+  // market stalls (بسطات): table + canopy + crates
   {
     const mb = new MB();
     const wood = [0.52, 0.37, 0.24];
@@ -729,7 +818,8 @@ function buildPropMeshes(scene, props) {
     mb.box(-0.55, 0.98, 0, [1, 0], [0, 1], 0.42, 0.36, 0.42, T.PAVING, [1.0, 0.55, 0.2]);
     mb.box(0.0, 0.98, 0.05, [1, 0], [0, 1], 0.42, 0.36, 0.42, T.PAVING, [0.45, 0.7, 0.3]);
     mb.box(0.55, 0.98, -0.05, [1, 0], [0, 1], 0.42, 0.36, 0.42, T.PAVING, [0.8, 0.25, 0.2]);
-    const mesh = makeInstanced(scene, mb.geo(), props.stalls, {
+    const g = mb.geo();
+    const mesh = makeInstanced(scene, g, props.stalls, {
       color: (it) => it.c < 0.5 ? [1, 1, 1] : [0.85, 0.92, 1.05],
     });
     if (mesh) out.push(mesh);
@@ -738,11 +828,13 @@ function buildPropMeshes(scene, props) {
 }
 
 function disposeScene(scene) {
-  scene.traverse((o) => { if (o.isMesh && o.geometry) o.geometry.dispose(); });
+  scene.traverse((o) => {
+    if (o.isMesh && o.geometry) o.geometry.dispose();
+  });
 }
 
 // ---------------- terrain + sky ----------------
-function buildTerrain(data, ctx) {
+function buildTerrain(data, ctx, hAt) {
   const d = data.dem;
   if (!d || !d.heights) return null;
   const N = d.n;
@@ -760,6 +852,7 @@ function buildTerrain(data, ctx) {
   const mat = new THREE.MeshStandardMaterial({ map: S.groundTex, roughness: 1, metalness: 0 });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = 'terrain';
+  mesh.receiveShadow = true;
   return mesh;
 }
 
@@ -767,7 +860,7 @@ function buildSky(scene) {
   const geo = new THREE.SphereGeometry(1700, 16, 10);
   const pos = geo.attributes.position;
   const col = new Float32Array(pos.count * 3);
-  const top = [0.42, 0.6, 0.82], hor = [0.88, 0.86, 0.8], bot = [0.72, 0.67, 0.58];
+  const top = [0.18, 0.32, 0.58], hor = [0.97, 0.72, 0.46], bot = [0.34, 0.27, 0.2];
   for (let i = 0; i < pos.count; i++) {
     const t = pos.getY(i) / 1700;
     let c;
@@ -778,7 +871,8 @@ function buildSky(scene) {
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false });
   const sky = new THREE.Mesh(geo, mat);
-  sky.name = 'sky'; sky.frustumCulled = false;
+  sky.name = 'sky';
+  sky.frustumCulled = false;
   scene.add(sky);
   return sky;
 }
@@ -854,7 +948,7 @@ function updateLod(now, force) {
   for (const c of S.chunks) {
     const dx = c.centerX - cx, dz = c.centerZ - cz;
     const near = dx * dx + dz * dz < d2max;
-    if (c.nearMesh) c.nearMesh.visible = near && c.nearMesh.geometry.attributes.position.count > 0;
+    if (c.nearMesh) c.nearMesh.visible = near && !!c.nearMesh.geometry.attributes.position.count;
     if (c.farMesh) c.farMesh.visible = !near;
   }
 }
@@ -876,6 +970,7 @@ function setupInput(renderer) {
   let lookId = null, lx = 0, ly = 0;
   dom.addEventListener('pointerdown', (e) => {
     if (!PL.on) return;
+    if (e.target.closest && e.target.closest('#joy')) return;
     lookId = e.pointerId; lx = e.clientX; ly = e.clientY;
     try { dom.setPointerCapture(e.pointerId); } catch (err) {}
   });
@@ -891,13 +986,14 @@ function setupInput(renderer) {
   dom.addEventListener('pointercancel', endLook);
   window.addEventListener('keydown', (e) => { PL.keys[e.key.toLowerCase()] = true; });
   window.addEventListener('keyup', (e) => { PL.keys[e.key.toLowerCase()] = false; });
+  // touch joystick
   const joy = document.getElementById('joy'), knob = document.getElementById('joyKnob');
   if (joy && knob) {
     let jid = null, jx = 0, jy = 0;
     const R = 46;
     const setKnob = (x, y) => { knob.style.transform = `translate(${x}px,${y}px)`; };
     joy.addEventListener('pointerdown', (e) => {
-      jid = e.pointerId; try { joy.setPointerCapture(e.pointerId); } catch (err) {}
+      jid = e.pointerId; joy.setPointerCapture(e.pointerId);
       const r = joy.getBoundingClientRect(); jx = r.left + r.width / 2; jy = r.top + r.height / 2;
       e.stopPropagation(); e.preventDefault();
     });
@@ -932,20 +1028,32 @@ async function init() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
   document.getElementById('stage').appendChild(renderer.domElement);
   S.renderer = renderer;
 
-  const atlasTex = makeAtlas();
+  // procedural PBR atlases (no image files): colour + normal + ORM (AO/roughness/metal) + glow sheet
+  const pbrT0 = performance.now();
+  const pbr = makePBRAtlas();
   S.groundTex = makeGroundTexture();
+  S.haloTex = makeHaloTexture();
+  S.pbrMs = +(performance.now() - pbrT0).toFixed(1);
+  S.lightU = makeLightU();
   S.mat = new THREE.MeshStandardMaterial({
-    map: atlasTex, vertexColors: true, roughness: 0.95, metalness: 0,
+    map: pbr.map, normalMap: pbr.normalMap, normalScale: new THREE.Vector2(1.4, 1.4),
+    roughnessMap: pbr.orm, metalnessMap: pbr.orm, aoMap: pbr.orm, aoMapIntensity: 0.9,
+    roughness: 1, metalness: 1, vertexColors: true,
     alphaTest: 0.5, side: THREE.FrontSide,
   });
+  enhanceMaterial(S.mat, S.lightU);
+  S.glowMat = new THREE.MeshBasicMaterial({ map: pbr.glow, vertexColors: true, fog: true });
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xcfcec6);
-  scene.fog = new THREE.Fog(0xcfcec6, 460, 1650);
+  scene.background = new THREE.Color(0xdcc4a4);
+  scene.fog = new THREE.FogExp2(0xdcc4a4, 0.00115);
   S.scene = scene;
   buildSky(scene);
 
@@ -956,12 +1064,21 @@ async function init() {
   controls.maxPolarAngle = Math.PI * 0.48;
   S.controls = controls;
 
-  scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7c62, 0.92));
-  const sun = new THREE.DirectionalLight(0xfff0d6, 2.15);
-  sun.position.set(-220, 380, 200);
+  // golden-hour lighting: warm low sun (soft shadows), cool sky fill
+  scene.add(new THREE.HemisphereLight(0x9fb8dc, 0x7a6a54, 0.72));
+  const sun = new THREE.DirectionalLight(0xffb570, 2.9);
+  sun.position.set(-0.6, 0.47, 0.65).multiplyScalar(520);
+  sun.castShadow = true;
+  const smap = window.innerWidth < 700 ? 1024 : 2048;
+  sun.shadow.mapSize.set(smap, smap);
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.9;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xbcd0e8, 0.55);
-  fill.position.set(260, 140, -220);
+  scene.add(sun.target);
+  S.sun = sun;
+  S.lightU.uSunDir.value.copy(sun.position).normalize();
+  const fill = new THREE.DirectionalLight(0x8fb0e0, 0.5);
+  fill.position.set(280, 150, -240);
   scene.add(fill);
 
   const loaded = await loadAreaData(S.area);
@@ -971,8 +1088,11 @@ async function init() {
 
   const tTerr = performance.now();
   const ctx0 = makeCtx(S.data);
-  const terrain = buildTerrain(S.data, ctx0);
-  if (terrain) scene.add(terrain);
+  const sampleY0 = demSampler(S.data);
+  const mean0 = S.data.dem && S.data.dem.mean ? S.data.dem.mean : 0;
+  const hAt0 = (x, z) => sampleY0(ctx0.lat - z / ctx0.mz, ctx0.lon + x / ctx0.mx) - mean0;
+  const terrain = buildTerrain(S.data, ctx0, hAt0);
+  if (terrain) { enhanceMaterial(terrain.material, S.lightU); scene.add(terrain); }
   S.terrainMesh = terrain;
   S.terrainBuildMs = performance.now() - tTerr;
 
@@ -983,13 +1103,62 @@ async function init() {
   S.spawn = built.spawn;
   S.propMeshes = buildPropMeshes(scene, built.props);
   S.char = makeChar();
+  S.char.castShadow = false;
   scene.add(S.char);
 
+  // emissive glow layer (lit windows + shop signs) — one merged mesh, one draw call
+  if (built.glowGeo) {
+    const gm = new THREE.Mesh(built.glowGeo, S.glowMat);
+    gm.name = 'glow';
+    gm.matrixAutoUpdate = false;
+    gm.castShadow = false; gm.receiveShadow = false;
+    gm.frustumCulled = false;
+    scene.add(gm);
+    S.glowMesh = gm;
+  }
+
   const w = S.bounds.maxX - S.bounds.minX, d = S.bounds.maxZ - S.bounds.minZ;
+  // shadow frustum covers the whole mapped area; the map is rendered once (static sun + static city)
+  {
+    const ext = Math.hypot(w, d) * 0.52;
+    sun.target.position.set(0, 0, 0);
+    const sc = sun.shadow.camera;
+    sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext;
+    const sd = sun.position.length();
+    sc.near = Math.max(20, sd - ext * 1.8);
+    sc.far = sd + ext * 1.8;
+    sc.updateProjectionMatrix();
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  // fountain pool near the spawn: planar reflection + caustics
+  const pool = buildPool(scene, built, { MB, uvS, mat: S.mat });
+  if (pool) {
+    S.pool = { x: pool.x, z: pool.z, y: pool.y };
+    S.poolView = pool.view;
+    S.poolRefl = pool.refl;
+    S.causticTex = pool.causTex;
+    S.poolY = pool.y;
+  }
+
+  S.quality = {
+    layers: 12,
+    noise: true, normalMap: true, roughnessMap: true, aoMap: true,
+    shadows: 'PCFSoft ' + smap, rim: true, sss: true,
+    planarReflection: !!pool, caustics: !!pool, fog: 'FogExp2 0.00115',
+    emissive: { quads: built.stats.glow, tris: built.glowTris },
+    tonemapping: 'ACESFilmic 1.08',
+    pbrBuildMs: S.pbrMs,
+    water: pool ? 'basin+planar reflector 256 + caustics + lantern' : null,
+    tris: { glow: built.glowTris },
+    summary: 'PBR(normal+ORM) · noise · PCFSoft shadows · rim · SSS · FogExp2 · glow · planar water+caustics · ACES',
+  };
+
   camera.position.set(-w * 0.3, Math.max(w, d) * 0.52, d * 0.6);
   controls.target.set(0, 0, 0);
   controls.update();
   updateLod(performance.now(), true);
+  S.forceShadow = true;
 
   setupInput(renderer);
 
@@ -1025,10 +1194,22 @@ function render(now) {
   if (!PL.on && S.controls) S.controls.update();
   updatePlayer(dt);
   updateLod(t);
+  if (S.causticTex) {
+    S.causticTex.offset.x = (t * 0.00006) % 1;
+    S.causticTex.offset.y = (t * 0.000045) % 1;
+  }
+  if (S.forceShadow) {
+    for (const c of S.chunks) {
+      if (c.nearMesh) c.nearMesh.visible = true;
+      if (c.farMesh) c.farMesh.visible = true;
+    }
+  }
   S.renderer.render(S.scene, S.camera);
+  if (S.forceShadow) { S.forceShadow = false; updateLod(performance.now(), true); }
   S.frames++;
   if (t - S.wallStart > 500) {
     S.fps = +(S.frames / ((t - S.wallStart) / 1000)).toFixed(1);
+    if (!app.running) S.runningFps = S.fps;
     S.frames = 0; S.wallStart = t;
   }
   if (t - S.hudAt > 120) { S.hudAt = t; setHud(hudText()); }
@@ -1052,6 +1233,13 @@ app.walk = (on) => {
 };
 app.setView = (v) => { PL.view = v === 'third' ? 'third' : 'first'; updateButtons(); return PL.view; };
 app.teleport = (x, z, yaw) => { PL.x = x; PL.z = z; if (typeof yaw === 'number') PL.yaw = yaw; };
+app.viewPool = () => {
+  if (!S.poolView) return false;
+  app.walk(true);
+  PL.x = S.poolView.x; PL.z = S.poolView.z; PL.yaw = S.poolView.yaw; PL.pitch = -0.16;
+  updateLod(performance.now(), true);
+  return true;
+};
 app.moveInput = (x, y) => { PL.forcedX = x || 0; PL.forcedZ = y || 0; };
 app.measure = (durationMs = 2000) => new Promise((resolve) => {
   const deltas = []; let last = performance.now(); const t0 = last;
